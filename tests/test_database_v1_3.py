@@ -3,7 +3,7 @@
 import pandas as pd
 import pytest
 
-DB = "data/chalcogen_database_v1_master.csv.gz"
+DB = "data/releases/chalcogen_database_v1_3.csv.gz"  # archived release
 V12 = "data/releases/chalcogen_database_v1_2.csv.gz"
 SRC = "data/sources/dogan_kayi_2026_external"
 UNVERIFIED = {"POL_1116", "POL_1117", "POL_1118", "POL_1119", "POL_1122", "POL_1123", "POL_1124", "POL_1125",

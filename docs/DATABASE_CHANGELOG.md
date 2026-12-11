@@ -1,5 +1,39 @@
 # ChalMolDB database changelog
 
+## Database v1.4 (unreleased, tag `db-v1.4`; DOI to be assigned)
+
+Built from the Database v1.3 table (`data/releases/chalcogen_database_v1_3.csv.gz`) by
+`scripts/build_database_v1_4.py`. 5,276 records, as in v1.3. **No property value changes**; the corrections respond
+to the peer review of the ChalMolDB article (checked in `tests/test_database_v1_4.py`).
+
+**Derived experimental LUMO**
+- `Experimental_LUMO_eV` is renamed `Experimental_LUMO_Derived_eV`. For all 1,096 polymers of the Nagasawa et al.
+  compilation the LUMO equals HOMO (cyclic voltammetry) + optical gap; it is not an independent measurement.
+  `Experimental_LUMO_Basis` states the derivation.
+
+**Planarity annotation**
+- `Planarity_Proxy_Z_Range` (range of z coordinates in the source frame; not rotation invariant) is removed.
+- New: `Backbone_Plane_RMS_A`, `Backbone_Plane_Max_A` (RMS and largest distance of the conjugated heavy atoms from
+  their least-squares plane) and `Mean_Interring_Torsion_deg`, for all 4,211 records with attached coordinates
+  (`structures_3d.planarity_descriptors`).
+
+**Metadata completeness**
+- The placeholder "not stated in source" is no longer stored in `Solvent_or_Conditions` (4,411 records);
+  the new field `Solvent_or_Conditions_Status` is "reported in source" or "not stated in source".
+- Polymer collection: `Oligomer_n` = number of source repeat units in the computed oligomer (ratio of ring counts;
+  integer for 1,480 of 1,520 records, otherwise empty) and `Oligomer_Termination` = methyl end groups.
+
+**Collection role**
+- `Split_Role` "External Validation" is renamed "Comparison Series" (400 records): the external collection consists of
+  systematic oligomer series computed at several levels of theory, not an independent validation set.
+  `Paper_Use` texts no longer call collections "external test set" or "transferability benchmark".
+
+**Calculated-gap consistency**
+- New `Same_Level_Eg_Range_eV`: range of the calculated Eg among records with the same standardized structure, method,
+  basis set and conditions. 55 records in groups with a range above 0.10 eV carry a note in
+  `Curation_Note` (in the polymer collection these differences come from different conformations of the source
+  geometries; see `scripts/revision_jcim/geometry_audit.py`).
+
 ## Database v1.3 (2026-11-16, tag `db-v1.3`, DOI 10.5281/zenodo.24281244)
 
 Built from the Database v1.2 table (`data/releases/chalcogen_database_v1_2.csv.gz`) by

@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-DB = "data/chalcogen_database_v1_master.csv.gz"
+DB = "data/releases/chalcogen_database_v1_3.csv.gz"  # last release with the v1.1-v1.3 schema
 V12 = "data/releases/chalcogen_database_v1_2.csv.gz"
 
 

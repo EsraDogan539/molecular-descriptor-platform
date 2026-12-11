@@ -112,7 +112,8 @@ def molblock_atoms(block):
 def geometry_descriptors(atoms):
     """Coordinate-derived fields of the database, over all atoms (hydrogens included).
 
-    Planarity_Proxy_Z_Range: max - min of the z coordinates in the source frame;
+    Planarity_Proxy_Z_Range: max - min of the z coordinates in the source frame (legacy field up to Database v1.3;
+        not rotation invariant, replaced in v1.4 by planarity_descriptors);
     Radius_of_Gyration: unweighted, about the geometric centre;
     Max/Mean/Std_Interatomic_Distance: over all atom pairs (population standard deviation).
     """
@@ -131,6 +132,50 @@ def geometry_descriptors(atoms):
         "Mean_Interatomic_Distance": round(mean, 6),
         "Std_Interatomic_Distance": round(std, 6),
     }
+
+
+def planarity_descriptors(block):
+    """Rotation-invariant planarity fields of Database v1.4 for one SDF block (requires RDKit and NumPy).
+
+    Backbone_Plane_RMS_A / Backbone_Plane_Max_A: RMS and largest distance of the conjugated heavy atoms from their
+    least-squares plane (normal = smallest principal axis of the centred coordinates; no alignment convention).
+    Mean_Interring_Torsion_deg: mean deviation from coplanarity (0-90 deg) over single bonds joining two rings.
+    Returns None if the block cannot be read or has fewer than four conjugated heavy atoms.
+    """
+    import numpy as np
+    import pandas as pd
+    from rdkit import Chem
+    from rdkit.Chem import rdMolTransforms
+
+    mol = Chem.MolFromMolBlock(block, removeHs=False, sanitize=True)
+    if mol is None:
+        return None
+    heavy = [a.GetIdx() for a in mol.GetAtoms()
+             if a.GetAtomicNum() > 1 and any(b.GetIsConjugated() for b in a.GetBonds())]
+    if len(heavy) < 4:
+        return None
+    pos = mol.GetConformer().GetPositions()[heavy]
+    pos = pos - pos.mean(axis=0)
+    normal = np.linalg.svd(pos, full_matrices=False)[2][2]
+    dev = pos @ normal
+    conf = mol.GetConformer()
+    twists = []
+    for b in mol.GetBonds():
+        if b.IsInRing() or b.GetBondType() != Chem.BondType.SINGLE:
+            continue
+        a, c = b.GetBeginAtom(), b.GetEndAtom()
+        if not (a.IsInRing() and c.IsInRing()):
+            continue
+        na = sorted((n for n in a.GetNeighbors() if n.GetIdx() != c.GetIdx() and n.GetAtomicNum() > 1),
+                    key=lambda x: (-x.GetAtomicNum(), x.GetIdx()))
+        nc = sorted((n for n in c.GetNeighbors() if n.GetIdx() != a.GetIdx() and n.GetAtomicNum() > 1),
+                    key=lambda x: (-x.GetAtomicNum(), x.GetIdx()))
+        if na and nc:
+            phi = abs(rdMolTransforms.GetDihedralDeg(conf, na[0].GetIdx(), a.GetIdx(), c.GetIdx(), nc[0].GetIdx()))
+            twists.append(min(phi, 180.0 - phi))
+    return {"Backbone_Plane_RMS_A": f"{float(np.sqrt(np.mean(dev ** 2))):.4f}",
+            "Backbone_Plane_Max_A": f"{float(np.max(np.abs(dev))):.4f}",
+            "Mean_Interring_Torsion_deg": f"{float(np.mean(twists)):.2f}" if twists else pd.NA}
 
 
 def structure_viewer_html(block, width=640, height=360):

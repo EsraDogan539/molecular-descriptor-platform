@@ -1,0 +1,537 @@
+{
+ "counts": {
+  "pairs": 162,
+  "Se_records": 74,
+  "S_records": 102,
+  "families_S_backbone": 51,
+  "Se_oligomer_structures": 69,
+  "max_reuse_Se_record": 13,
+  "max_reuse_S_record": 7,
+  "pairs_per_family": {
+   "F01": 26,
+   "F02": 18,
+   "F03": 14,
+   "F04": 10,
+   "F05": 7,
+   "F06": 6,
+   "F07": 6,
+   "F08": 6,
+   "F09": 4,
+   "F10": 4,
+   "F11": 3,
+   "F12": 3,
+   "F13": 3,
+   "F14": 3,
+   "F15": 2,
+   "F16": 2,
+   "F17": 2,
+   "F18": 2,
+   "F19": 2,
+   "F20": 2,
+   "F21": 2,
+   "F22": 2,
+   "F23": 2,
+   "F24": 2,
+   "F25": 2,
+   "F26": 2,
+   "F27": 1,
+   "F28": 1,
+   "F29": 1,
+   "F30": 1,
+   "F31": 1,
+   "F32": 1,
+   "F33": 1,
+   "F34": 1,
+   "F35": 1,
+   "F36": 1,
+   "F37": 1,
+   "F38": 1,
+   "F39": 1,
+   "F40": 1,
+   "F41": 1,
+   "F42": 1,
+   "F43": 1,
+   "F44": 1,
+   "F45": 1,
+   "F46": 1,
+   "F47": 1,
+   "F48": 1,
+   "F49": 1,
+   "F50": 1,
+   "F51": 1
+  },
+  "largest_family_share_of_pairs": 0.16
+ },
+ "sites": {
+  "site_classes": {
+   "selenophene": 40,
+   "selenadiazole": 17,
+   "fused selenophene": 12,
+   "selenadiazole;selenophene": 4,
+   "fused selenophene;selenophene": 1
+  },
+  "n_Se_per_repeat_unit": {
+   "1": 36,
+   "2": 29,
+   "3": 4,
+   "4": 3,
+   "5": 1,
+   "8": 1
+  }
+ },
+ "R1_1_lumo_derived": {
+  "records_with_exp_HOMO_LUMO": 1096,
+  "max_abs_residual_LUMO_minus_HOMO_minus_Eg": 8.881784197001252e-16,
+  "pairs_with_levels": 102,
+  "pairs_identity_dLUMO_minus_dHOMO_eq_dEg": 102,
+  "dHOMO_exp_mean": 0.02,
+  "dHOMO_exp_cluster_ci95": [
+   -0.017,
+   0.063
+  ],
+  "dHOMO_exp_share_up": 0.569,
+  "dHOMO_dft_mean_same_pairs": 0.031,
+  "dLUMO_dft_mean_same_pairs": -0.025,
+  "dHOMO_dft_mean_all": 0.029,
+  "dLUMO_dft_mean_all": -0.026,
+  "dHOMO_dft_cluster_ci95": [
+   NaN,
+   NaN
+  ],
+  "dLUMO_dft_cluster_ci95": [
+   NaN,
+   NaN
+  ]
+ },
+ "R1_2_subsets": {
+  "all": {
+   "label": "all 139 pairs",
+   "n_pairs": 162,
+   "n_Se_records": 74,
+   "n_S_records": 102,
+   "n_families": 51,
+   "exp_mean": -0.056,
+   "exp_median": -0.05,
+   "exp_share_lower": 0.833,
+   "dft_mean": NaN,
+   "dft_share_lower": 0.772,
+   "exp_mean_cluster_ci95": [
+    -0.074,
+    -0.037
+   ],
+   "exp_family_level": {
+    "n_families": 51,
+    "mean_of_family_means": -0.063,
+    "median_of_family_means": -0.07,
+    "ci95": [
+     -0.082,
+     -0.043
+    ],
+    "families_negative": 41,
+    "families_positive": 8,
+    "families_zero": 2
+   }
+  },
+  "full_repeat_unit": {
+   "label": "identical full repeat unit (side chains)",
+   "n_pairs": 23,
+   "n_Se_records": 21,
+   "n_S_records": 21,
+   "n_families": 19,
+   "exp_mean": -0.066,
+   "exp_median": -0.07,
+   "exp_share_lower": 0.783,
+   "dft_mean": NaN,
+   "dft_share_lower": 0.348,
+   "exp_mean_cluster_ci95": [
+    -0.099,
+    -0.03
+   ],
+   "exp_family_level": {
+    "n_families": 19,
+    "mean_of_family_means": -0.06,
+    "median_of_family_means": -0.05,
+    "ci95": [
+     -0.097,
+     -0.024
+    ],
+    "families_negative": 15,
+    "families_positive": 2,
+    "families_zero": 2
+   }
+  },
+  "same_source": {
+   "label": "same source publication",
+   "n_pairs": 38,
+   "n_Se_records": 36,
+   "n_S_records": 32,
+   "n_families": 30,
+   "exp_mean": -0.067,
+   "exp_median": -0.07,
+   "exp_share_lower": 0.842,
+   "dft_mean": NaN,
+   "dft_share_lower": 0.553,
+   "exp_mean_cluster_ci95": [
+    -0.091,
+    -0.04
+   ],
+   "exp_family_level": {
+    "n_families": 30,
+    "mean_of_family_means": -0.062,
+    "median_of_family_means": -0.07,
+    "ci95": [
+     -0.09,
+     -0.034
+    ],
+    "families_negative": 24,
+    "families_positive": 3,
+    "families_zero": 3
+   }
+  },
+  "full_and_same_source": {
+   "label": "identical full repeat unit and same source",
+   "n_pairs": 17,
+   "n_Se_records": 17,
+   "n_S_records": 15,
+   "n_families": 15,
+   "exp_mean": -0.066,
+   "exp_median": -0.07,
+   "exp_share_lower": 0.765,
+   "dft_mean": NaN,
+   "dft_share_lower": 0.176,
+   "exp_mean_cluster_ci95": [
+    -0.109,
+    -0.017
+   ],
+   "exp_family_level": {
+    "n_families": 15,
+    "mean_of_family_means": -0.058,
+    "median_of_family_means": -0.05,
+    "ci95": [
+     -0.104,
+     -0.012
+    ],
+    "families_negative": 11,
+    "families_positive": 2,
+    "families_zero": 2
+   }
+  },
+  "site_selenophene": {
+   "label": "Se site: selenophene",
+   "n_pairs": 91,
+   "n_Se_records": 40,
+   "n_S_records": 79,
+   "n_families": 35,
+   "exp_mean": -0.039,
+   "exp_median": -0.04,
+   "exp_share_lower": 0.791,
+   "dft_mean": NaN,
+   "dft_share_lower": 0.857,
+   "exp_mean_cluster_ci95": [
+    -0.06,
+    -0.018
+   ],
+   "exp_family_level": {
+    "n_families": 35,
+    "mean_of_family_means": -0.049,
+    "median_of_family_means": -0.06,
+    "ci95": [
+     -0.07,
+     -0.027
+    ],
+    "families_negative": 28,
+    "families_positive": 6,
+    "families_zero": 1
+   }
+  },
+  "site_fused selenophene": {
+   "label": "Se site: fused selenophene",
+   "n_pairs": 23,
+   "n_Se_records": 12,
+   "n_S_records": 18,
+   "n_families": 7,
+   "exp_mean": -0.046,
+   "exp_median": -0.03,
+   "exp_share_lower": 0.826,
+   "dft_mean": -0.03,
+   "dft_share_lower": 0.609,
+   "exp_mean_cluster_ci95": [
+    -0.096,
+    -0.021
+   ],
+   "exp_family_level": {
+    "n_families": 7,
+    "mean_of_family_means": -0.064,
+    "median_of_family_means": -0.045,
+    "ci95": [
+     -0.103,
+     -0.026
+    ],
+    "families_negative": 6,
+    "families_positive": 1,
+    "families_zero": 0
+   }
+  },
+  "site_selenadiazole": {
+   "label": "Se site: selenadiazole",
+   "n_pairs": 39,
+   "n_Se_records": 17,
+   "n_S_records": 36,
+   "n_families": 16,
+   "exp_mean": -0.078,
+   "exp_median": -0.07,
+   "exp_share_lower": 0.897,
+   "dft_mean": NaN,
+   "dft_share_lower": 0.692,
+   "exp_mean_cluster_ci95": [
+    -0.105,
+    -0.061
+   ],
+   "exp_family_level": {
+    "n_families": 16,
+    "mean_of_family_means": -0.086,
+    "median_of_family_means": -0.07,
+    "ci95": [
+     -0.121,
+     -0.054
+    ],
+    "families_negative": 14,
+    "families_positive": 1,
+    "families_zero": 1
+   }
+  }
+ },
+ "R1_3_identical_groups": {
+  "groups": 162,
+  "records_in_groups": 459,
+  "dft_range_median": 0.01,
+  "dft_range_p90": 0.068,
+  "dft_range_max": 0.225,
+  "groups_dft_range_gt_0.05": 27,
+  "groups_dft_range_gt_0.10": 12,
+  "groups_dft_range_eq_0": 16,
+  "pooled_within_group_sd_dft": NaN,
+  "pooled_within_group_sd_exp": 0.054,
+  "exp_range_median": 0.03,
+  "POL_0130": {
+   "Molecule_Name": "H7",
+   "Eg_eV": 2.2561,
+   "HOMO_eV": -5.04227,
+   "LUMO_eV": -2.78617,
+   "InChIKey": "WXLPLOFCWZQZET-UHFFFAOYSA-N"
+  },
+  "POL_0280": {
+   "Molecule_Name": "PBDTBT",
+   "Eg_eV": 2.03133,
+   "HOMO_eV": -4.64498,
+   "LUMO_eV": -2.61365,
+   "InChIKey": "WXLPLOFCWZQZET-UHFFFAOYSA-N"
+  },
+  "POL_0133": {
+   "Molecule_Name": "H11",
+   "Eg_eV": 1.8286,
+   "HOMO_eV": -4.48879,
+   "LUMO_eV": -2.66018,
+   "InChIKey": "ZCUWBAYFHDGRTP-UHFFFAOYSA-N"
+  }
+ },
+ "R1_3_sensitivity_group_mean_dft": {
+  "dft_mean": -0.055,
+  "dft_share_lower": 0.778,
+  "pairs_touching_group_with_dft_range_gt_0.10": 11
+ },
+ "unique_structure_pairs": {
+  "n": 69,
+  "exp_mean": -0.067,
+  "exp_share_lower": 0.812,
+  "dft_mean": -0.068,
+  "dft_share_lower": 0.667
+ },
+ "R1_4_dependence": {
+  "naive_exp_mean_ci95": [
+   -0.066,
+   -0.045
+  ],
+  "cluster_bootstrap_exp_mean_ci95": [
+   -0.074,
+   -0.037
+  ],
+  "cluster_bootstrap_exp_share_lower_ci95": [
+   0.72,
+   0.913
+  ],
+  "family_level_exp": {
+   "n_families": 51,
+   "mean_of_family_means": -0.063,
+   "median_of_family_means": -0.07,
+   "ci95": [
+    -0.082,
+    -0.043
+   ],
+   "families_negative": 41,
+   "families_positive": 8,
+   "families_zero": 2
+  },
+  "family_level_dft": {
+   "n_families": 51,
+   "mean_of_family_means": -0.072,
+   "median_of_family_means": -0.052,
+   "ci95": [
+    -0.101,
+    -0.046
+   ],
+   "families_negative": 33,
+   "families_positive": 4,
+   "families_zero": 0
+  },
+  "family_sign_test_p_exp": 0.0,
+  "mixed_model_exp": {
+   "intercept": -0.061,
+   "se": 0.008,
+   "ci95": [
+    -0.076,
+    -0.046
+   ],
+   "converged": true
+  },
+  "mixed_model_dft": {
+   "intercept": -0.071,
+   "se": 0.012,
+   "ci95": [
+    -0.095,
+    -0.047
+   ],
+   "converged": true
+  }
+ },
+ "R1_5_agreement": {
+  "dft_exact_zero_pairs": 14,
+  "dft_abs_lt_0.01": 22,
+  "all_pairs": {
+   "same_sign_strict": 0.673,
+   "baseline_always_lower": 0.833,
+   "pearson_r": NaN,
+   "pearson_p": NaN,
+   "spearman_rho": NaN,
+   "mae_raw": NaN,
+   "mae_scaled_by_slope_0.56": NaN,
+   "mae_baseline_constant_mean": 0.051,
+   "mae_baseline_zero": 0.07,
+   "tol_0.02": {
+    "decisive_pairs": 83,
+    "agreement_decisive": 0.867,
+    "baseline_always_lower_decisive": 0.928,
+    "three_class_agreement": 0.519
+   },
+   "tol_0.05": {
+    "decisive_pairs": 55,
+    "agreement_decisive": 0.909,
+    "baseline_always_lower_decisive": 0.964,
+    "three_class_agreement": 0.605
+   }
+  },
+  "all_pairs_groupmean_dft": {
+   "same_sign_strict": 0.679,
+   "baseline_always_lower": 0.833,
+   "pearson_r": NaN,
+   "pearson_p": NaN,
+   "spearman_rho": NaN,
+   "mae_raw": NaN,
+   "mae_scaled_by_slope_0.56": NaN,
+   "mae_baseline_constant_mean": 0.051,
+   "mae_baseline_zero": 0.07,
+   "tol_0.02": {
+    "decisive_pairs": 83,
+    "agreement_decisive": 0.88,
+    "baseline_always_lower_decisive": 0.94,
+    "three_class_agreement": 0.543
+   },
+   "tol_0.05": {
+    "decisive_pairs": 57,
+    "agreement_decisive": 0.93,
+    "baseline_always_lower_decisive": 0.982,
+    "three_class_agreement": 0.611
+   }
+  },
+  "controlled_subset": {
+   "same_sign_strict": 0.176,
+   "baseline_always_lower": 0.765,
+   "pearson_r": NaN,
+   "pearson_p": NaN,
+   "spearman_rho": NaN,
+   "mae_raw": NaN,
+   "mae_scaled_by_slope_0.56": NaN,
+   "mae_baseline_constant_mean": 0.072,
+   "mae_baseline_zero": 0.09,
+   "tol_0.02": {
+    "decisive_pairs": 2,
+    "agreement_decisive": 1.0,
+    "baseline_always_lower_decisive": 1.0,
+    "three_class_agreement": 0.235
+   },
+   "tol_0.05": {
+    "decisive_pairs": 2,
+    "agreement_decisive": 1.0,
+    "baseline_always_lower_decisive": 1.0,
+    "three_class_agreement": 0.412
+   }
+  },
+  "contingency_strict": {
+   "higher": {
+    "higher": 3,
+    "lower": 11,
+    "negligible": 0
+   },
+   "lower": {
+    "higher": 17,
+    "lower": 106,
+    "negligible": 2
+   },
+   "negligible": {
+    "higher": 3,
+    "lower": 18,
+    "negligible": 2
+   }
+  },
+  "contingency_tol_0.02": {
+   "higher": {
+    "higher": 0,
+    "lower": 5,
+    "negligible": 2
+   },
+   "lower": {
+    "higher": 6,
+    "lower": 72,
+    "negligible": 9
+   },
+   "negligible": {
+    "higher": 13,
+    "lower": 43,
+    "negligible": 12
+   }
+  },
+  "contingency_tol_0.05": {
+   "higher": {
+    "higher": 0,
+    "lower": 3,
+    "negligible": 1
+   },
+   "lower": {
+    "higher": 2,
+    "lower": 50,
+    "negligible": 14
+   },
+   "negligible": {
+    "higher": 7,
+    "lower": 37,
+    "negligible": 48
+   }
+  },
+  "family_level": {
+   "n": 51,
+   "same_sign": 0.588,
+   "baseline_always_lower": 0.804,
+   "pearson_r": NaN
+  }
+ }
+}

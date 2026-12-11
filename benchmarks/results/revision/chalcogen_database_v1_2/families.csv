@@ -1,0 +1,38 @@
+family_id,n_pairs,n_Se,n_S,exp_mean,dft_mean,Se_names,sites
+F01,24,2,12,-0.067,-0.037,"P69, PBDTBSe",selenadiazole
+F02,18,2,9,-0.02,-0.006,"PBDT(Se)-T1, PBDT-Se1",fused selenophene
+F03,14,7,2,-0.099,-0.098,"PBDTSSBO, PBDTSSBS, PBDTSTBO, PBDTSTBS, PBDTTSBS, PBDTTTBO, PBDTTTBS",selenadiazole
+F04,10,2,5,0.034,-0.002,"P2, PBDT(S)TPD",selenophene
+F05,7,1,7,-0.024,-0.096,PBDTT-SeDPP,selenophene
+F06,6,2,3,-0.052,-0.076,"PSe-BO, PSe-HD",selenadiazole
+F07,6,3,2,-0.058,0.011,"PTSTPD-C8C8 (P7), PTSTPD-C8C8 (P8), PTTSPD-C8C8 (P4)",fused selenophene
+F08,4,1,4,-0.018,-0.097,PFDPPS-Si,selenophene
+F09,4,2,2,-0.07,-0.052,"PSeTD1, PSeTD2",selenophene
+F10,3,1,3,-0.037,-0.099,PSBTSPD-C8 (P9),fused selenophene
+F11,3,3,1,0.01,0.02,"PSeB1, PSeB2, PSeB3",fused selenophene
+F12,3,3,1,-0.088,-0.02,"PS-Se, PYT-1S1Se, PYT-2Se",selenophene
+F13,2,1,2,-0.105,-0.017,C3-DPPTTSe,selenophene
+F14,2,1,2,-0.165,-0.315,H11,selenadiazole
+F15,2,1,2,-0.07,-0.195,PCzDBSe,selenadiazole
+F16,2,2,1,-0.11,-0.103,"PIDSFBT-OCH8, PIDSe-DFBTH",fused selenophene
+F17,2,1,2,-0.07,-0.056,P118,selenadiazole
+F18,2,1,2,0.025,-0.045,PBDTTT-EFS,selenophene
+F19,2,2,1,-0.15,-0.086,"PIDSBT-C6, PIDSBT-OCH8",fused selenophene
+F20,2,1,2,-0.08,-0.042,P67,selenophene
+F21,2,1,2,-0.085,0.058,PBPD-Se,selenophene
+F22,2,1,2,0.035,-0.019,P68,selenophene
+F23,2,1,2,-0.005,-0.113,PNDIBS,selenophene
+F24,2,2,1,-0.135,-0.244,"PQS, PQSQT",selenophene
+F25,1,1,1,-0.015,-0.002,PN-Se,selenophene
+F26,1,1,1,-0.07,-0.052,PSeTITI,selenophene
+F27,1,1,1,-0.02,-0.101,P3SDTDPP,selenophene
+F28,1,1,1,-0.08,-0.033,PSezTITI,selenophene
+F29,1,1,1,-0.17,-0.134,PBDT?DTBSe,selenadiazole
+F30,1,1,1,-0.09,-0.041,PSeTPTI,selenophene
+F31,1,1,1,-0.16,-0.027,P65,selenophene
+F32,1,1,1,-0.06,-0.01,PS-BDTP (P2),selenophene
+F33,1,1,1,-0.15,0.074,PDPP-SS,selenophene
+F34,1,1,1,-0.07,-0.251,P3SDTQ,selenophene
+F35,1,1,1,0.06,-0.034,P9,selenophene
+F36,1,1,1,-0.1,-0.055,P129,selenophene
+F37,1,1,1,-0.12,-0.284,P10,selenophene

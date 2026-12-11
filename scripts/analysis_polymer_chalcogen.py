@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "chalcogen_database_v1_master.csv.gz"
 OUT = ROOT / "data" / "build" / "polymer_chalcogen_analysis.json"
 NUM = ["Eg_eV", "HOMO_eV", "LUMO_eV", "TDDFT_S1_eV", "Experimental_Eg_eV", "Experimental_HOMO_eV",
-       "Experimental_LUMO_eV"]
+       "Experimental_LUMO_eV"]  # Experimental_LUMO_Derived_eV from Database v1.4 on (renamed on load)
 
 
 def fit(x, y):
@@ -49,7 +49,7 @@ def se_to_s_key(smiles):
 
 
 def main():
-    df = pd.read_csv(DB, low_memory=False)
+    df = pd.read_csv(DB, low_memory=False).rename(columns={"Experimental_LUMO_Derived_eV": "Experimental_LUMO_eV"})
     pol = df[df.Record_ID.str.startswith("POL_")].copy()
     for c in NUM:
         pol[c] = pd.to_numeric(pol[c], errors="coerce")
@@ -59,7 +59,7 @@ def main():
         "dft_gap_vs_exp_optical_gap": fit(pol.Eg_eV, pol.Experimental_Eg_eV),
         "tddft_s1_vs_exp_optical_gap": fit(pol.TDDFT_S1_eV, pol.Experimental_Eg_eV),
         "dft_homo_vs_exp_homo": fit(pol.HOMO_eV, pol.Experimental_HOMO_eV),
-        "dft_lumo_vs_exp_lumo": fit(pol.LUMO_eV, pol.Experimental_LUMO_eV),
+        "dft_lumo_vs_exp_lumo_derived": fit(pol.LUMO_eV, pol.Experimental_LUMO_eV),
         "by_chalcogen": {},
     }
     for label, mask in (("S only", pol.Chalcogen_Type.eq("S")), ("Se-containing", pol.has_Se)):

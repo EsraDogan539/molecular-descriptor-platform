@@ -116,7 +116,7 @@ def _display_role(value):
     text = _display_value(value)
     if text == "Development/Training":
         return "Development"
-    if text == "External Validation":
+    if text in ("Comparison Series", "External Validation"):
         return "External"
     if text == "Experimental Benchmark":
         return "Polymer"
@@ -226,9 +226,12 @@ def level_of_theory(row):
     basis = row.get("Basis_Set")
     level = f"{method}/{basis}" if pd.notna(basis) and str(basis).strip() else str(method)
     conditions = row.get("Solvent_or_Conditions")
+    status = row.get("Solvent_or_Conditions_Status")
     if pd.notna(conditions) and str(conditions).strip():
         conditions = str(conditions)
         level += f", solvation {conditions}" if conditions == "not stated in source" else f", {conditions}"
+    elif pd.notna(status) and str(status).strip() == "not stated in source":
+        level += ", solvation not stated in source"
     return level
 
 
@@ -297,7 +300,7 @@ def _render_record_detail(row):
             e3.metric("Eg (eV)", _display_value(row.get("Eg_eV"), 3))
             e4.metric("Exp. Eg (eV)", _display_value(row.get("Experimental_Eg_eV"), 3))
             extra = [(label, row.get(col)) for label, col in (
-                ("Exp. HOMO (eV)", "Experimental_HOMO_eV"), ("Exp. LUMO (eV)", "Experimental_LUMO_eV"),
+                ("Exp. HOMO (eV)", "Experimental_HOMO_eV"), ("Exp. LUMO, derived (eV)", "Experimental_LUMO_Derived_eV"),
                 ("TD-DFT S1 (eV)", "TDDFT_S1_eV")) if pd.notna(pd.to_numeric(row.get(col), errors="coerce"))]
             if extra:
                 for col, (label, value) in zip(st.columns(4), extra):
@@ -355,7 +358,12 @@ def _render_record_detail(row):
                     "Scope": _display_scope(row.get("Scope_Flag")),
                     "Unit type": row.get("Unit_Type"),
                     "Oligomer n": row.get("Oligomer_n"),
-                    "Conditions": row.get("Solvent_or_Conditions"),
+                    "Conditions": (row.get("Solvent_or_Conditions")
+                                   if pd.notna(row.get("Solvent_or_Conditions"))
+                                   else row.get("Solvent_or_Conditions_Status")),
+                    "Oligomer termination": row.get("Oligomer_Termination"),
+                    "Same-level Eg range (eV)": row.get("Same_Level_Eg_Range_eV"),
+                    "Exp. LUMO basis": row.get("Experimental_LUMO_Basis"),
                     "Structure availability": row.get("Structure_Availability"),
                     "Curation status": row.get("Curation_Status"),
                     "Curation note": row.get("Curation_Note"),
@@ -1478,7 +1486,7 @@ def display_database_statistics():
     if "Split_Role" in df.columns and "InChIKey" in df.columns:
         role = df["Split_Role"].astype(str)
         for label, mask in (("development", role.eq("Development/Training")),
-                            ("external", role.eq("External Validation")),
+                            ("external", role.isin(["Comparison Series", "External Validation"])),
                             ("polymer", role.eq("Experimental Benchmark")),
                             ("literature", role.eq("Literature Benchmark"))):
             keys = df.loc[mask, "InChIKey"].dropna().astype(str).replace("", pd.NA).dropna()

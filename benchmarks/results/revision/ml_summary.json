@@ -1,0 +1,561 @@
+{
+ "table": {
+  "inchikey": {
+   "Mean": "0.409 \u00b1 0.0",
+   "D/A one-hot": "0.081 \u00b1 0.0",
+   "General": "0.197 \u00b1 0.001",
+   "Chalcogen-aware (19)": "0.214 \u00b1 0.002",
+   "Elemental (9)": "0.362 \u00b1 0.002",
+   "Local environment (6)": "0.32 \u00b1 0.001",
+   "Physical (12)": "0.294 \u00b1 0.001",
+   "General + elemental": "0.192 \u00b1 0.001",
+   "General + conjugation": "0.19 \u00b1 0.001",
+   "General + local": "0.173 \u00b1 0.002",
+   "General + elemental + local": "0.173 \u00b1 0.002",
+   "General + physical": "0.182 \u00b1 0.002",
+   "Combined (40)": "0.163 \u00b1 0.002",
+   "Combined + physical": "0.17 \u00b1 0.001"
+  },
+  "donor": {
+   "Mean": "0.411 \u00b1 0.002",
+   "D/A one-hot": "0.223 \u00b1 0.004",
+   "General": "0.287 \u00b1 0.008",
+   "Chalcogen-aware (19)": "0.255 \u00b1 0.008",
+   "Elemental (9)": "0.374 \u00b1 0.003",
+   "Local environment (6)": "0.326 \u00b1 0.002",
+   "Physical (12)": "0.31 \u00b1 0.009",
+   "General + elemental": "0.283 \u00b1 0.007",
+   "General + conjugation": "0.28 \u00b1 0.005",
+   "General + local": "0.253 \u00b1 0.008",
+   "General + elemental + local": "0.254 \u00b1 0.007",
+   "General + physical": "0.259 \u00b1 0.008",
+   "Combined (40)": "0.246 \u00b1 0.009",
+   "Combined + physical": "0.245 \u00b1 0.008"
+  },
+  "acceptor": {
+   "Mean": "0.413 \u00b1 0.004",
+   "D/A one-hot": "0.354 \u00b1 0.005",
+   "General": "0.291 \u00b1 0.007",
+   "Chalcogen-aware (19)": "0.306 \u00b1 0.007",
+   "Elemental (9)": "0.394 \u00b1 0.008",
+   "Local environment (6)": "0.35 \u00b1 0.01",
+   "Physical (12)": "0.362 \u00b1 0.006",
+   "General + elemental": "0.29 \u00b1 0.007",
+   "General + conjugation": "0.283 \u00b1 0.006",
+   "General + local": "0.279 \u00b1 0.011",
+   "General + elemental + local": "0.276 \u00b1 0.008",
+   "General + physical": "0.294 \u00b1 0.008",
+   "Combined (40)": "0.272 \u00b1 0.011",
+   "Combined + physical": "0.284 \u00b1 0.01"
+  },
+  "grid": {
+   "Mean": "0.414 \u00b1 0.003",
+   "D/A one-hot": "0.414 \u00b1 0.003",
+   "General": "0.376 \u00b1 0.009",
+   "Chalcogen-aware (19)": "0.352 \u00b1 0.008",
+   "Elemental (9)": "0.408 \u00b1 0.006",
+   "Local environment (6)": "0.366 \u00b1 0.004",
+   "Physical (12)": "0.381 \u00b1 0.011",
+   "General + elemental": "0.377 \u00b1 0.009",
+   "General + conjugation": "0.373 \u00b1 0.011",
+   "General + local": "0.358 \u00b1 0.011",
+   "General + elemental + local": "0.357 \u00b1 0.011",
+   "General + physical": "0.366 \u00b1 0.012",
+   "Combined (40)": "0.351 \u00b1 0.012",
+   "Combined + physical": "0.359 \u00b1 0.013"
+  }
+ },
+ "paired_vs_general_per_repeat": {
+  "Chalcogen-aware (19)": {
+   "acceptor": {
+    "mean": 0.015,
+    "sd": 0.003,
+    "min": 0.011,
+    "max": 0.02
+   },
+   "donor": {
+    "mean": -0.032,
+    "sd": 0.012,
+    "min": -0.049,
+    "max": -0.015
+   },
+   "grid": {
+    "mean": -0.025,
+    "sd": 0.01,
+    "min": -0.037,
+    "max": -0.013
+   },
+   "inchikey": {
+    "mean": 0.016,
+    "sd": 0.002,
+    "min": 0.014,
+    "max": 0.018
+   }
+  },
+  "Elemental (9)": {
+   "acceptor": {
+    "mean": 0.103,
+    "sd": 0.013,
+    "min": 0.091,
+    "max": 0.124
+   },
+   "donor": {
+    "mean": 0.087,
+    "sd": 0.006,
+    "min": 0.077,
+    "max": 0.091
+   },
+   "grid": {
+    "mean": 0.032,
+    "sd": 0.01,
+    "min": 0.023,
+    "max": 0.045
+   },
+   "inchikey": {
+    "mean": 0.165,
+    "sd": 0.003,
+    "min": 0.16,
+    "max": 0.168
+   }
+  },
+  "Local environment (6)": {
+   "acceptor": {
+    "mean": 0.059,
+    "sd": 0.005,
+    "min": 0.051,
+    "max": 0.066
+   },
+   "donor": {
+    "mean": 0.039,
+    "sd": 0.009,
+    "min": 0.024,
+    "max": 0.044
+   },
+   "grid": {
+    "mean": -0.01,
+    "sd": 0.007,
+    "min": -0.021,
+    "max": -0.0
+   },
+   "inchikey": {
+    "mean": 0.123,
+    "sd": 0.002,
+    "min": 0.12,
+    "max": 0.124
+   }
+  },
+  "Physical (12)": {
+   "acceptor": {
+    "mean": 0.071,
+    "sd": 0.006,
+    "min": 0.062,
+    "max": 0.078
+   },
+   "donor": {
+    "mean": 0.023,
+    "sd": 0.005,
+    "min": 0.018,
+    "max": 0.03
+   },
+   "grid": {
+    "mean": 0.004,
+    "sd": 0.013,
+    "min": -0.013,
+    "max": 0.02
+   },
+   "inchikey": {
+    "mean": 0.097,
+    "sd": 0.001,
+    "min": 0.095,
+    "max": 0.098
+   }
+  },
+  "General + elemental": {
+   "acceptor": {
+    "mean": -0.001,
+    "sd": 0.006,
+    "min": -0.008,
+    "max": 0.008
+   },
+   "donor": {
+    "mean": -0.004,
+    "sd": 0.002,
+    "min": -0.008,
+    "max": -0.001
+   },
+   "grid": {
+    "mean": 0.0,
+    "sd": 0.002,
+    "min": -0.003,
+    "max": 0.004
+   },
+   "inchikey": {
+    "mean": -0.006,
+    "sd": 0.002,
+    "min": -0.008,
+    "max": -0.005
+   }
+  },
+  "General + conjugation": {
+   "acceptor": {
+    "mean": -0.007,
+    "sd": 0.002,
+    "min": -0.009,
+    "max": -0.005
+   },
+   "donor": {
+    "mean": -0.007,
+    "sd": 0.004,
+    "min": -0.013,
+    "max": -0.004
+   },
+   "grid": {
+    "mean": -0.003,
+    "sd": 0.003,
+    "min": -0.007,
+    "max": -0.0
+   },
+   "inchikey": {
+    "mean": -0.007,
+    "sd": 0.001,
+    "min": -0.008,
+    "max": -0.006
+   }
+  },
+  "General + local": {
+   "acceptor": {
+    "mean": -0.011,
+    "sd": 0.005,
+    "min": -0.017,
+    "max": -0.003
+   },
+   "donor": {
+    "mean": -0.034,
+    "sd": 0.004,
+    "min": -0.038,
+    "max": -0.027
+   },
+   "grid": {
+    "mean": -0.018,
+    "sd": 0.008,
+    "min": -0.028,
+    "max": -0.008
+   },
+   "inchikey": {
+    "mean": -0.025,
+    "sd": 0.001,
+    "min": -0.027,
+    "max": -0.023
+   }
+  },
+  "General + elemental + local": {
+   "acceptor": {
+    "mean": -0.015,
+    "sd": 0.003,
+    "min": -0.02,
+    "max": -0.012
+   },
+   "donor": {
+    "mean": -0.033,
+    "sd": 0.004,
+    "min": -0.038,
+    "max": -0.028
+   },
+   "grid": {
+    "mean": -0.019,
+    "sd": 0.009,
+    "min": -0.028,
+    "max": -0.007
+   },
+   "inchikey": {
+    "mean": -0.025,
+    "sd": 0.001,
+    "min": -0.026,
+    "max": -0.023
+   }
+  },
+  "General + physical": {
+   "acceptor": {
+    "mean": 0.003,
+    "sd": 0.005,
+    "min": -0.003,
+    "max": 0.009
+   },
+   "donor": {
+    "mean": -0.028,
+    "sd": 0.004,
+    "min": -0.033,
+    "max": -0.024
+   },
+   "grid": {
+    "mean": -0.01,
+    "sd": 0.011,
+    "min": -0.026,
+    "max": 0.006
+   },
+   "inchikey": {
+    "mean": -0.015,
+    "sd": 0.002,
+    "min": -0.017,
+    "max": -0.013
+   }
+  },
+  "Combined (40)": {
+   "acceptor": {
+    "mean": -0.019,
+    "sd": 0.005,
+    "min": -0.025,
+    "max": -0.013
+   },
+   "donor": {
+    "mean": -0.041,
+    "sd": 0.004,
+    "min": -0.046,
+    "max": -0.035
+   },
+   "grid": {
+    "mean": -0.026,
+    "sd": 0.009,
+    "min": -0.039,
+    "max": -0.015
+   },
+   "inchikey": {
+    "mean": -0.034,
+    "sd": 0.001,
+    "min": -0.035,
+    "max": -0.032
+   }
+  },
+  "Combined + physical": {
+   "acceptor": {
+    "mean": -0.007,
+    "sd": 0.005,
+    "min": -0.015,
+    "max": -0.001
+   },
+   "donor": {
+    "mean": -0.042,
+    "sd": 0.005,
+    "min": -0.047,
+    "max": -0.036
+   },
+   "grid": {
+    "mean": -0.017,
+    "sd": 0.011,
+    "min": -0.032,
+    "max": -0.004
+   },
+   "inchikey": {
+    "mean": -0.027,
+    "sd": 0.002,
+    "min": -0.03,
+    "max": -0.025
+   }
+  },
+  "D/A one-hot": {
+   "acceptor": {
+    "mean": 0.063,
+    "sd": 0.01,
+    "min": 0.05,
+    "max": 0.077
+   },
+   "donor": {
+    "mean": -0.064,
+    "sd": 0.01,
+    "min": -0.08,
+    "max": -0.053
+   },
+   "grid": {
+    "mean": 0.037,
+    "sd": 0.008,
+    "min": 0.024,
+    "max": 0.044
+   },
+   "inchikey": {
+    "mean": -0.117,
+    "sd": 0.001,
+    "min": -0.119,
+    "max": -0.115
+   }
+  }
+ },
+ "fold_pairs": {
+  "Combined (40) - General": {
+   "acceptor": {
+    "fold_mean": -0.019,
+    "share_folds_better": 0.64,
+    "n_folds": 25
+   },
+   "donor": {
+    "fold_mean": -0.041,
+    "share_folds_better": 1.0,
+    "n_folds": 25
+   },
+   "grid": {
+    "fold_mean": -0.026,
+    "share_folds_better": 0.824,
+    "n_folds": 125
+   },
+   "inchikey": {
+    "fold_mean": -0.034,
+    "share_folds_better": 1.0,
+    "n_folds": 25
+   }
+  },
+  "Chalcogen-aware (19) - General": {
+   "acceptor": {
+    "fold_mean": 0.016,
+    "share_folds_better": 0.48,
+    "n_folds": 25
+   },
+   "donor": {
+    "fold_mean": -0.032,
+    "share_folds_better": 0.96,
+    "n_folds": 25
+   },
+   "grid": {
+    "fold_mean": -0.026,
+    "share_folds_better": 0.696,
+    "n_folds": 125
+   },
+   "inchikey": {
+    "fold_mean": 0.017,
+    "share_folds_better": 0.04,
+    "n_folds": 25
+   }
+  },
+  "Combined (40) - D/A one-hot": {
+   "acceptor": {
+    "fold_mean": -0.082,
+    "share_folds_better": 0.84,
+    "n_folds": 25
+   },
+   "donor": {
+    "fold_mean": 0.022,
+    "share_folds_better": 0.28,
+    "n_folds": 25
+   },
+   "grid": {
+    "fold_mean": -0.063,
+    "share_folds_better": 0.824,
+    "n_folds": 125
+   },
+   "inchikey": {
+    "fold_mean": 0.083,
+    "share_folds_better": 0.0,
+    "n_folds": 25
+   }
+  },
+  "General + elemental - General": {
+   "acceptor": {
+    "fold_mean": -0.001,
+    "share_folds_better": 0.64,
+    "n_folds": 25
+   },
+   "donor": {
+    "fold_mean": -0.004,
+    "share_folds_better": 0.72,
+    "n_folds": 25
+   },
+   "grid": {
+    "fold_mean": -0.0,
+    "share_folds_better": 0.616,
+    "n_folds": 125
+   },
+   "inchikey": {
+    "fold_mean": -0.006,
+    "share_folds_better": 0.96,
+    "n_folds": 25
+   }
+  },
+  "General + local - General": {
+   "acceptor": {
+    "fold_mean": -0.011,
+    "share_folds_better": 0.64,
+    "n_folds": 25
+   },
+   "donor": {
+    "fold_mean": -0.034,
+    "share_folds_better": 1.0,
+    "n_folds": 25
+   },
+   "grid": {
+    "fold_mean": -0.019,
+    "share_folds_better": 0.784,
+    "n_folds": 125
+   },
+   "inchikey": {
+    "fold_mean": -0.025,
+    "share_folds_better": 1.0,
+    "n_folds": 25
+   }
+  },
+  "General + conjugation - General": {
+   "acceptor": {
+    "fold_mean": -0.007,
+    "share_folds_better": 0.88,
+    "n_folds": 25
+   },
+   "donor": {
+    "fold_mean": -0.006,
+    "share_folds_better": 0.8,
+    "n_folds": 25
+   },
+   "grid": {
+    "fold_mean": -0.003,
+    "share_folds_better": 0.64,
+    "n_folds": 125
+   },
+   "inchikey": {
+    "fold_mean": -0.007,
+    "share_folds_better": 0.96,
+    "n_folds": 25
+   }
+  },
+  "General + physical - General": {
+   "acceptor": {
+    "fold_mean": 0.003,
+    "share_folds_better": 0.6,
+    "n_folds": 25
+   },
+   "donor": {
+    "fold_mean": -0.028,
+    "share_folds_better": 0.96,
+    "n_folds": 25
+   },
+   "grid": {
+    "fold_mean": -0.011,
+    "share_folds_better": 0.672,
+    "n_folds": 125
+   },
+   "inchikey": {
+    "fold_mean": -0.015,
+    "share_folds_better": 1.0,
+    "n_folds": 25
+   }
+  },
+  "Combined + physical - Combined (40)": {
+   "acceptor": {
+    "fold_mean": 0.013,
+    "share_folds_better": 0.08,
+    "n_folds": 25
+   },
+   "donor": {
+    "fold_mean": -0.0,
+    "share_folds_better": 0.48,
+    "n_folds": 25
+   },
+   "grid": {
+    "fold_mean": 0.008,
+    "share_folds_better": 0.256,
+    "n_folds": 125
+   },
+   "inchikey": {
+    "fold_mean": 0.007,
+    "share_folds_better": 0.0,
+    "n_folds": 25
+   }
+  }
+ },
+ "sizes": "         n_train              n_val          \n            mean   min   max   mean  min  max\nscheme                                       \nacceptor  2469.0  2432  2495  617.0  591  654\ndonor     2469.0  2410  2547  617.0  539  676\ngrid      1975.0  1899  2058  123.0  103  144\ninchikey  2469.0  2460  2475  617.0  611  626"
+}

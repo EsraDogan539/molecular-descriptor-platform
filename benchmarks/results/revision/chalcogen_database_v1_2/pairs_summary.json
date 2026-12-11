@@ -1,0 +1,496 @@
+{
+ "counts": {
+  "pairs": 139,
+  "Se_records": 57,
+  "S_records": 85,
+  "families_S_backbone": 37,
+  "Se_oligomer_structures": 52,
+  "max_reuse_Se_record": 12,
+  "max_reuse_S_record": 7,
+  "pairs_per_family": {
+   "F01": 24,
+   "F02": 18,
+   "F03": 14,
+   "F04": 10,
+   "F05": 7,
+   "F06": 6,
+   "F07": 6,
+   "F08": 4,
+   "F09": 4,
+   "F10": 3,
+   "F11": 3,
+   "F12": 3,
+   "F13": 2,
+   "F14": 2,
+   "F15": 2,
+   "F16": 2,
+   "F17": 2,
+   "F18": 2,
+   "F19": 2,
+   "F20": 2,
+   "F21": 2,
+   "F22": 2,
+   "F23": 2,
+   "F24": 2,
+   "F25": 1,
+   "F26": 1,
+   "F27": 1,
+   "F28": 1,
+   "F29": 1,
+   "F30": 1,
+   "F31": 1,
+   "F32": 1,
+   "F33": 1,
+   "F34": 1,
+   "F35": 1,
+   "F36": 1,
+   "F37": 1
+  },
+  "largest_family_share_of_pairs": 0.173
+ },
+ "sites": {
+  "site_classes": {
+   "selenophene": 33,
+   "fused selenophene": 12,
+   "selenadiazole": 8,
+   "selenadiazole;selenophene": 3,
+   "fused selenophene;selenophene": 1
+  },
+  "n_Se_per_repeat_unit": {
+   "1": 24,
+   "2": 24,
+   "3": 4,
+   "4": 3,
+   "5": 1,
+   "8": 1
+  }
+ },
+ "R1_1_lumo_derived": {
+  "records_with_exp_HOMO_LUMO": 1096,
+  "max_abs_residual_LUMO_minus_HOMO_minus_Eg": 8.881784197001252e-16,
+  "pairs_with_levels": 102,
+  "pairs_identity_dLUMO_minus_dHOMO_eq_dEg": 102,
+  "dHOMO_exp_mean": 0.02,
+  "dHOMO_exp_cluster_ci95": [
+   -0.017,
+   0.063
+  ],
+  "dHOMO_exp_share_up": 0.569,
+  "dHOMO_dft_mean_same_pairs": 0.031,
+  "dLUMO_dft_mean_same_pairs": -0.025,
+  "dHOMO_dft_mean_all": 0.029,
+  "dLUMO_dft_mean_all": -0.026,
+  "dHOMO_dft_cluster_ci95": [
+   0.016,
+   0.049
+  ],
+  "dLUMO_dft_cluster_ci95": [
+   -0.045,
+   -0.009
+  ]
+ },
+ "R1_2_subsets": {
+  "all": {
+   "label": "all 139 pairs",
+   "n_pairs": 139,
+   "n_Se_records": 57,
+   "n_S_records": 85,
+   "n_families": 37,
+   "exp_mean": -0.053,
+   "exp_median": -0.05,
+   "exp_share_lower": 0.842,
+   "dft_mean": -0.055,
+   "dft_share_lower": 0.899,
+   "exp_mean_cluster_ci95": [
+    -0.073,
+    -0.032
+   ],
+   "exp_family_level": {
+    "n_families": 37,
+    "mean_of_family_means": -0.066,
+    "median_of_family_means": -0.07,
+    "ci95": [
+     -0.085,
+     -0.048
+    ],
+    "families_negative": 32,
+    "families_positive": 5,
+    "families_zero": 0
+   }
+  },
+  "full_repeat_unit": {
+   "label": "identical full repeat unit (side chains)",
+   "n_pairs": 8,
+   "n_Se_records": 6,
+   "n_S_records": 8,
+   "n_families": 6,
+   "exp_mean": -0.06,
+   "exp_median": -0.065,
+   "exp_share_lower": 0.875,
+   "dft_mean": -0.097,
+   "dft_share_lower": 1.0,
+   "exp_mean_cluster_ci95": [
+    -0.09,
+    -0.035
+   ],
+   "exp_family_level": {
+    "n_families": 6,
+    "mean_of_family_means": -0.063,
+    "median_of_family_means": -0.06,
+    "ci95": [
+     -0.093,
+     -0.033
+    ],
+    "families_negative": 6,
+    "families_positive": 0,
+    "families_zero": 0
+   }
+  },
+  "same_source": {
+   "label": "same source publication",
+   "n_pairs": 24,
+   "n_Se_records": 22,
+   "n_S_records": 20,
+   "n_families": 18,
+   "exp_mean": -0.067,
+   "exp_median": -0.07,
+   "exp_share_lower": 0.917,
+   "dft_mean": -0.074,
+   "dft_share_lower": 0.875,
+   "exp_mean_cluster_ci95": [
+    -0.09,
+    -0.042
+   ],
+   "exp_family_level": {
+    "n_families": 18,
+    "mean_of_family_means": -0.066,
+    "median_of_family_means": -0.07,
+    "ci95": [
+     -0.094,
+     -0.038
+    ],
+    "families_negative": 16,
+    "families_positive": 1,
+    "families_zero": 1
+   }
+  },
+  "full_and_same_source": {
+   "label": "identical full repeat unit and same source",
+   "n_pairs": 3,
+   "n_Se_records": 3,
+   "n_S_records": 3,
+   "n_families": 3,
+   "exp_mean": -0.067,
+   "exp_median": -0.07,
+   "exp_share_lower": 1.0,
+   "dft_mean": -0.138,
+   "dft_share_lower": 1.0,
+   "exp_mean_cluster_ci95": [
+    -0.12,
+    -0.01
+   ],
+   "exp_family_level": {
+    "n_families": 3,
+    "mean_of_family_means": -0.067,
+    "median_of_family_means": -0.07,
+    "ci95": [
+     -0.12,
+     -0.01
+    ],
+    "families_negative": 3,
+    "families_positive": 0,
+    "families_zero": 0
+   }
+  },
+  "site_selenophene": {
+   "label": "Se site: selenophene",
+   "n_pairs": 81,
+   "n_Se_records": 33,
+   "n_S_records": 69,
+   "n_families": 28,
+   "exp_mean": -0.039,
+   "exp_median": -0.04,
+   "exp_share_lower": 0.802,
+   "dft_mean": -0.046,
+   "dft_share_lower": 0.963,
+   "exp_mean_cluster_ci95": [
+    -0.061,
+    -0.017
+   ],
+   "exp_family_level": {
+    "n_families": 28,
+    "mean_of_family_means": -0.056,
+    "median_of_family_means": -0.066,
+    "ci95": [
+     -0.076,
+     -0.035
+    ],
+    "families_negative": 24,
+    "families_positive": 4,
+    "families_zero": 0
+   }
+  },
+  "site_fused selenophene": {
+   "label": "Se site: fused selenophene",
+   "n_pairs": 23,
+   "n_Se_records": 12,
+   "n_S_records": 18,
+   "n_families": 7,
+   "exp_mean": -0.046,
+   "exp_median": -0.03,
+   "exp_share_lower": 0.826,
+   "dft_mean": -0.03,
+   "dft_share_lower": 0.609,
+   "exp_mean_cluster_ci95": [
+    -0.096,
+    -0.021
+   ],
+   "exp_family_level": {
+    "n_families": 7,
+    "mean_of_family_means": -0.064,
+    "median_of_family_means": -0.045,
+    "ci95": [
+     -0.103,
+     -0.027
+    ],
+    "families_negative": 6,
+    "families_positive": 1,
+    "families_zero": 0
+   }
+  },
+  "site_selenadiazole": {
+   "label": "Se site: selenadiazole",
+   "n_pairs": 27,
+   "n_Se_records": 8,
+   "n_S_records": 24,
+   "n_families": 7,
+   "exp_mean": -0.078,
+   "exp_median": -0.07,
+   "exp_share_lower": 0.926,
+   "dft_mean": -0.095,
+   "dft_share_lower": 1.0,
+   "exp_mean_cluster_ci95": [
+    -0.115,
+    -0.062
+   ],
+   "exp_family_level": {
+    "n_families": 7,
+    "mean_of_family_means": -0.096,
+    "median_of_family_means": -0.072,
+    "ci95": [
+     -0.128,
+     -0.066
+    ],
+    "families_negative": 7,
+    "families_positive": 0,
+    "families_zero": 0
+   }
+  }
+ },
+ "R1_3_identical_groups": {
+  "groups": 154,
+  "records_in_groups": 440,
+  "dft_range_median": 0.01,
+  "dft_range_p90": 0.068,
+  "dft_range_max": 0.225,
+  "groups_dft_range_gt_0.05": 27,
+  "groups_dft_range_gt_0.10": 12,
+  "groups_dft_range_eq_0": 15,
+  "pooled_within_group_sd_dft": 0.029,
+  "pooled_within_group_sd_exp": 0.055,
+  "exp_range_median": 0.035,
+  "POL_0130": {
+   "Molecule_Name": "H7",
+   "Eg_eV": 2.2561,
+   "HOMO_eV": -5.04227,
+   "LUMO_eV": -2.78617,
+   "InChIKey": "WXLPLOFCWZQZET-UHFFFAOYSA-N"
+  },
+  "POL_0280": {
+   "Molecule_Name": "PBDTBT",
+   "Eg_eV": 2.03133,
+   "HOMO_eV": -4.64498,
+   "LUMO_eV": -2.61365,
+   "InChIKey": "WXLPLOFCWZQZET-UHFFFAOYSA-N"
+  },
+  "POL_0133": {
+   "Molecule_Name": "H11",
+   "Eg_eV": 1.8286,
+   "HOMO_eV": -4.48879,
+   "LUMO_eV": -2.66018,
+   "InChIKey": "ZCUWBAYFHDGRTP-UHFFFAOYSA-N"
+  }
+ },
+ "R1_3_sensitivity_group_mean_dft": {
+  "dft_mean": -0.055,
+  "dft_share_lower": 0.885,
+  "pairs_touching_group_with_dft_range_gt_0.10": 9
+ },
+ "unique_structure_pairs": {
+  "n": 52,
+  "exp_mean": -0.068,
+  "exp_share_lower": 0.846,
+  "dft_mean": -0.068,
+  "dft_share_lower": 0.885
+ },
+ "R1_4_dependence": {
+  "naive_exp_mean_ci95": [
+   -0.064,
+   -0.043
+  ],
+  "cluster_bootstrap_exp_mean_ci95": [
+   -0.074,
+   -0.033
+  ],
+  "cluster_bootstrap_exp_share_lower_ci95": [
+   0.716,
+   0.929
+  ],
+  "family_level_exp": {
+   "n_families": 37,
+   "mean_of_family_means": -0.066,
+   "median_of_family_means": -0.07,
+   "ci95": [
+    -0.085,
+    -0.047
+   ],
+   "families_negative": 32,
+   "families_positive": 5,
+   "families_zero": 0
+  },
+  "family_level_dft": {
+   "n_families": 37,
+   "mean_of_family_means": -0.072,
+   "median_of_family_means": -0.052,
+   "ci95": [
+    -0.102,
+    -0.046
+   ],
+   "families_negative": 33,
+   "families_positive": 4,
+   "families_zero": 0
+  },
+  "family_sign_test_p_exp": 0.0,
+  "mixed_model_exp": {
+   "intercept": -0.06,
+   "se": 0.008,
+   "ci95": [
+    -0.076,
+    -0.044
+   ],
+   "converged": true
+  },
+  "mixed_model_dft": {
+   "intercept": -0.071,
+   "se": 0.012,
+   "ci95": [
+    -0.095,
+    -0.047
+   ],
+   "converged": true
+  }
+ },
+ "R1_5_agreement": {
+  "dft_exact_zero_pairs": 14,
+  "dft_abs_lt_0.01": 22,
+  "all_pairs": {
+   "same_sign_strict": 0.784,
+   "baseline_always_lower": 0.842,
+   "pearson_r": 0.402,
+   "pearson_p": 9.425155085403939e-07,
+   "spearman_rho": 0.389,
+   "mae_raw": 0.054,
+   "mae_scaled_by_slope_0.56": 0.05,
+   "mae_baseline_constant_mean": 0.048,
+   "mae_baseline_zero": 0.067,
+   "tol_0.02": {
+    "decisive_pairs": 83,
+    "agreement_decisive": 0.867,
+    "baseline_always_lower_decisive": 0.928,
+    "three_class_agreement": 0.59
+   },
+   "tol_0.05": {
+    "decisive_pairs": 55,
+    "agreement_decisive": 0.909,
+    "baseline_always_lower_decisive": 0.964,
+    "three_class_agreement": 0.647
+   }
+  },
+  "all_pairs_groupmean_dft": {
+   "same_sign_strict": 0.77,
+   "baseline_always_lower": 0.842,
+   "pearson_r": 0.414,
+   "pearson_p": 4.143575245621591e-07,
+   "spearman_rho": 0.394,
+   "mae_raw": 0.053,
+   "mae_scaled_by_slope_0.56": 0.049,
+   "mae_baseline_constant_mean": 0.048,
+   "mae_baseline_zero": 0.067,
+   "tol_0.02": {
+    "decisive_pairs": 81,
+    "agreement_decisive": 0.877,
+    "baseline_always_lower_decisive": 0.938,
+    "three_class_agreement": 0.604
+   },
+   "tol_0.05": {
+    "decisive_pairs": 56,
+    "agreement_decisive": 0.929,
+    "baseline_always_lower_decisive": 0.982,
+    "three_class_agreement": 0.647
+   }
+  },
+  "controlled_subset": null,
+  "contingency_strict": {
+   "higher": {
+    "higher": 3,
+    "lower": 11,
+    "negligible": 0
+   },
+   "lower": {
+    "higher": 17,
+    "lower": 106,
+    "negligible": 2
+   }
+  },
+  "contingency_tol_0.02": {
+   "higher": {
+    "higher": 0,
+    "lower": 5,
+    "negligible": 2
+   },
+   "lower": {
+    "higher": 6,
+    "lower": 72,
+    "negligible": 9
+   },
+   "negligible": {
+    "higher": 10,
+    "lower": 25,
+    "negligible": 10
+   }
+  },
+  "contingency_tol_0.05": {
+   "higher": {
+    "higher": 0,
+    "lower": 3,
+    "negligible": 1
+   },
+   "lower": {
+    "higher": 2,
+    "lower": 50,
+    "negligible": 14
+   },
+   "negligible": {
+    "higher": 5,
+    "lower": 24,
+    "negligible": 40
+   }
+  },
+  "family_level": {
+   "n": 37,
+   "same_sign": 0.811,
+   "baseline_always_lower": 0.865,
+   "pearson_r": 0.325
+  }
+ }
+}
