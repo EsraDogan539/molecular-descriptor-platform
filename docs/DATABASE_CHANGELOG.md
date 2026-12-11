@@ -28,6 +28,10 @@ to the peer review of the ChalMolDB article (checked in `tests/test_database_v1_
   systematic oligomer series computed at several levels of theory, not an independent validation set.
   `Paper_Use` texts no longer call collections "external test set" or "transferability benchmark".
 
+**Held-out marker**
+- New `Model_Training_Use`: the 197 polymers added in v1.3 (POL_1324–POL_1520) are marked "held out: not used to train
+  any ChalMol model"; this replaces the words "external test set" removed from their `Paper_Use`.
+
 **Calculated-gap consistency**
 - New `Same_Level_Eg_Range_eV`: range of the calculated Eg among records with the same standardized structure, method,
   basis set and conditions. 55 records in groups with a range above 0.10 eV carry a note in

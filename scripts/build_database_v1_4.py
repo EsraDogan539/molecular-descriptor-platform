@@ -20,7 +20,9 @@ No property value of v1.3 changes. The corrections are (see docs/DATABASE_CHANGE
      ring counts of oligomer and source repeat unit; left empty when not an integer). Oligomer_Termination: methyl.
   5. Split_Role "External Validation" becomes "Comparison Series" (the external collection is a set of systematic
      oligomer series, not an independent validation set); Paper_Use texts are adjusted accordingly.
-  6. Same_Level_Eg_Range_eV: range of the calculated Eg among records with the same standardized structure and
+  6. Model_Training_Use: the polymers added in v1.3 (POL_1324-POL_1520) are a held-out set; the phrase
+     "external test set" is removed from Paper_Use, so this field keeps that information explicit.
+  7. Same_Level_Eg_Range_eV: range of the calculated Eg among records with the same standardized structure and
      the same method, basis set and conditions; ranges above 0.10 eV are noted in Curation_Note.
 """
 
@@ -119,7 +121,13 @@ def main():
     df.loc[df.Split_Role.eq("External Validation"), "Split_Role"] = "Comparison Series"
     df["Paper_Use"] = df.Paper_Use.replace(PAPER_USE)
 
-    # 6. same-level Eg range
+    # 6. held-out marker for the polymers added in v1.3
+    added = df.Dataset_Name.eq("ChalMolDB_polymer_lit2015_2026")
+    df["Model_Training_Use"] = pd.NA
+    df.loc[added, "Model_Training_Use"] = "held out: not used to train any ChalMol model"
+    report["held_out_records"] = int(added.sum())
+
+    # 7. same-level Eg range
     eg = pd.to_numeric(df.Eg_eV, errors="coerce")
     key = (df.InChIKey.fillna("") + "|" + df.Method.fillna("") + "|" + df.Basis_Set.fillna("") + "|"
            + df.Solvent_or_Conditions.fillna(""))

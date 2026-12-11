@@ -75,3 +75,9 @@ def test_same_level_range_flags(db):
     flagged = db.Curation_Note.fillna("").str.contains("same structure and level of theory")
     assert (flagged == (rng > 0.10)).all()
     assert float(db.set_index("Record_ID").at["POL_0130", "Same_Level_Eg_Range_eV"]) == pytest.approx(0.225, abs=1e-3)
+
+
+def test_added_polymers_marked_held_out(db):
+    held = db.Model_Training_Use.notna()
+    assert held.sum() == 197
+    assert db.loc[held, "Record_ID"].tolist() == [f"POL_{i:04d}" for i in range(1324, 1521)]
