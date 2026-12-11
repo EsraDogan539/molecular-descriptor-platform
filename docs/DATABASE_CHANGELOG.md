@@ -38,6 +38,14 @@ to the peer review of the ChalMolDB article (checked in `tests/test_database_v1_
   `Curation_Note` (in the polymer collection these differences come from different conformations of the source
   geometries; see `scripts/revision_jcim/geometry_audit.py`).
 
+**Backward compatibility (deprecated, removed in v2.0)**
+- Three columns are appended at the end of the table so that code written against v1.3 keeps working:
+  `Experimental_LUMO_eV` (identical to `Experimental_LUMO_Derived_eV`, i.e. derived, not measured),
+  `Planarity_Proxy_Z_Range` (v1.3 values; not rotation invariant, use `Backbone_Plane_RMS_A`) and
+  `Split_Role_v1_3` (v1.3 role labels, "External Validation" for the external collection).
+  Do not use them in new code. Code that filters `Split_Role == "External Validation"` must switch to
+  `Split_Role_v1_3` or to "Comparison Series".
+
 ## Database v1.3 (2026-11-16, tag `db-v1.3`, DOI 10.5281/zenodo.24281244)
 
 Built from the Database v1.2 table (`data/releases/chalcogen_database_v1_2.csv.gz`) by

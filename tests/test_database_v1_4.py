@@ -22,8 +22,8 @@ def v13():
 
 def test_same_records_and_values(db, v13):
     assert db.Record_ID.tolist() == v13.Record_ID.tolist()
-    common = [c for c in v13.columns if c in db.columns and c not in CHANGED]
-    assert set(v13.columns) - set(db.columns) == {"Planarity_Proxy_Z_Range"}
+    common = [c for c in v13.columns if c in db.columns and c not in CHANGED | {"Planarity_Proxy_Z_Range"}]
+    assert set(v13.columns) <= set(db.columns) | {"Experimental_LUMO_Derived_eV"}
     diff = db[common].fillna("") != v13[common].fillna("")
     assert not diff.any().any(), diff.any()[diff.any()].index.tolist()
 
@@ -34,7 +34,18 @@ def test_derived_lumo_flagged(db):
     resid = (pd.to_numeric(db.Experimental_LUMO_Derived_eV[has]) - pd.to_numeric(db.Experimental_HOMO_eV[has])
              - pd.to_numeric(db.Experimental_Eg_eV[has]))
     assert resid.abs().max() < 1e-9
-    assert "Experimental_LUMO_eV" not in db.columns
+
+DEPRECATED = ["Experimental_LUMO_eV", "Planarity_Proxy_Z_Range", "Split_Role_v1_3"]
+
+
+def test_deprecated_aliases_keep_v13_code_working(db):
+    v13 = pd.read_csv(V13, dtype=str, keep_default_na=False, na_values=[""])
+    assert db.columns[-3:].tolist() == DEPRECATED
+    assert db.Experimental_LUMO_eV.fillna("").equals(db.Experimental_LUMO_Derived_eV.fillna(""))
+    assert db.Experimental_LUMO_eV.fillna("").equals(v13.Experimental_LUMO_eV.fillna(""))
+    assert db.Planarity_Proxy_Z_Range.fillna("").equals(v13.Planarity_Proxy_Z_Range.fillna(""))
+    assert db.Split_Role_v1_3.equals(v13.Split_Role)
+    assert set(v13.columns) <= set(db.columns)
 
 
 def test_planarity_rotation_invariant(db):

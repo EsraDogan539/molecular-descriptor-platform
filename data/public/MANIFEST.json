@@ -74,12 +74,15 @@
     "Source_Monomer_SMILES",
     "Experimental_LUMO_Basis",
     "Model_Training_Use",
-    "Same_Level_Eg_Range_eV"
+    "Same_Level_Eg_Range_eV",
+    "Experimental_LUMO_eV",
+    "Planarity_Proxy_Z_Range",
+    "Split_Role_v1_3"
   ],
   "files": {
     "data/public/chalmoldb_records.csv": {
-      "sha256": "3a4b93491263b2fc3e562b9e1116d32bc2925b4a8e119992159b482285950c27",
-      "bytes": 7233044
+      "sha256": "deaedbbb97fb899b8c4f5db6912fba74e469f28263e1d20cf901b68cf25bb666",
+      "bytes": 7388174
     },
     "data/structures_3d_v1.sdf.gz": {
       "sha256": "05782438761e749874c34b0517bf570adf3c93b6816ec06df4377079e121c819",

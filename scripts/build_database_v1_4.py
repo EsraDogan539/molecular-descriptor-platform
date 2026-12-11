@@ -24,6 +24,9 @@ No property value of v1.3 changes. The corrections are (see docs/DATABASE_CHANGE
      "external test set" is removed from Paper_Use, so this field keeps that information explicit.
   7. Same_Level_Eg_Range_eV: range of the calculated Eg among records with the same standardized structure and
      the same method, basis set and conditions; ranges above 0.10 eV are noted in Curation_Note.
+  8. Deprecated aliases for code written against v1.3, appended at the end of the table and removed in v2.0:
+     Experimental_LUMO_eV (copy of Experimental_LUMO_Derived_eV), Planarity_Proxy_Z_Range (v1.3 values) and
+     Split_Role_v1_3 (v1.3 role labels).
 """
 
 import json
@@ -69,6 +72,15 @@ def oligomer_units(oligomer_smiles, monomer_smiles):
     return str(int(round(ratio))) if abs(ratio - round(ratio)) < 1e-9 and round(ratio) >= 1 else pd.NA
 
 
+# Columns kept only so that code written against Database v1.3 keeps working. They repeat information held
+# in the corrected fields and are not described in the article; do not use them in new code.
+DEPRECATED_ALIASES = {
+    "Experimental_LUMO_eV": "alias of Experimental_LUMO_Derived_eV (derived as HOMO + optical gap, not measured)",
+    "Planarity_Proxy_Z_Range": "v1.3 z-range of the source frame, not rotation invariant; use Backbone_Plane_RMS_A",
+    "Split_Role_v1_3": "Split_Role label as in v1.3 ('External Validation' for the external collection)",
+}
+
+
 def main():
     if not V13.exists():
         raise SystemExit(f"{V13} missing: archive Database v1.3 (tag db-v1.3) there first")
@@ -94,6 +106,7 @@ def main():
         p = planarity_descriptors(block) if block else None
         for k in new_geo:
             new_geo[k].append(p[k] if p else pd.NA)
+    legacy_z_range = df.Planarity_Proxy_Z_Range.copy()
     pos = df.columns.get_loc("Planarity_Proxy_Z_Range")
     report["planarity_records_before"] = int(df.Planarity_Proxy_Z_Range.notna().sum())
     df = df.drop(columns="Planarity_Proxy_Z_Range")
@@ -117,6 +130,7 @@ def main():
     report["polymer_oligomer_n"] = df.loc[pol, "Oligomer_n"].value_counts(dropna=False).to_dict()
 
     # 5. collection role
+    legacy_split_role = df.Split_Role.copy()
     report["split_role_renamed"] = int(df.Split_Role.eq("External Validation").sum())
     df.loc[df.Split_Role.eq("External Validation"), "Split_Role"] = "Comparison Series"
     df["Paper_Use"] = df.Paper_Use.replace(PAPER_USE)
@@ -142,6 +156,12 @@ def main():
         old = df.at[i, "Curation_Note"]
         df.at[i, "Curation_Note"] = note if pd.isna(old) else f"{old} {note}"
     report["same_level_groups_flagged_records"] = int(len(big))
+
+    # 8. deprecated aliases for code written against v1.3 (appended at the end; removed in v2.0)
+    df["Experimental_LUMO_eV"] = df.Experimental_LUMO_Derived_eV
+    df["Planarity_Proxy_Z_Range"] = legacy_z_range
+    df["Split_Role_v1_3"] = legacy_split_role
+    report["deprecated_aliases"] = list(DEPRECATED_ALIASES)
 
     assert len(df) == n0
     report["fields_removed"] = sorted(set(cols0) - set(df.columns))
