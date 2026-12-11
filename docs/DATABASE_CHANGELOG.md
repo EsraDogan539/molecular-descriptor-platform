@@ -24,8 +24,10 @@ to the peer review of the ChalMolDB article (checked in `tests/test_database_v1_
   integer for 1,480 of 1,520 records, otherwise empty) and `Oligomer_Termination` = methyl end groups.
 
 **Collection role**
-- `Split_Role` "External Validation" is renamed "Comparison Series" (400 records): the external collection consists of
-  systematic oligomer series computed at several levels of theory, not an independent validation set.
+- New `Collection_Role`, placed after `Split_Role`: the external collection (400 records) is labelled "Comparison Series"
+  instead of "External Validation", because it consists of systematic oligomer series computed at several levels of
+  theory, not an independent validation set. The app, the exports and the article use `Collection_Role`.
+  `Split_Role` keeps its v1.3 values unchanged (deprecated) so that existing code keeps working.
   `Paper_Use` texts no longer call collections "external test set" or "transferability benchmark".
 
 **Held-out marker**
@@ -39,12 +41,10 @@ to the peer review of the ChalMolDB article (checked in `tests/test_database_v1_
   geometries; see `scripts/revision_jcim/geometry_audit.py`).
 
 **Backward compatibility (deprecated, removed in v2.0)**
-- Three columns are appended at the end of the table so that code written against v1.3 keeps working:
-  `Experimental_LUMO_eV` (identical to `Experimental_LUMO_Derived_eV`, i.e. derived, not measured),
-  `Planarity_Proxy_Z_Range` (v1.3 values; not rotation invariant, use `Backbone_Plane_RMS_A`) and
-  `Split_Role_v1_3` (v1.3 role labels, "External Validation" for the external collection).
-  Do not use them in new code. Code that filters `Split_Role == "External Validation"` must switch to
-  `Split_Role_v1_3` or to "Comparison Series".
+- Every v1.3 column is still present with its v1.3 name and values, so code written against v1.3 keeps working:
+  `Split_Role` is unchanged (use `Collection_Role` in new code), and two columns are appended at the end of the table:
+  `Experimental_LUMO_eV` (identical to `Experimental_LUMO_Derived_eV`, i.e. derived, not measured) and
+  `Planarity_Proxy_Z_Range` (v1.3 values; not rotation invariant, use `Backbone_Plane_RMS_A`).
 
 ## Database v1.3 (2026-11-16, tag `db-v1.3`, DOI 10.5281/zenodo.24281244)
 

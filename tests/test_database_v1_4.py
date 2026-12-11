@@ -7,7 +7,7 @@ import pytest
 DB = "data/chalcogen_database_v1_master.csv.gz"
 V13 = "data/releases/chalcogen_database_v1_3.csv.gz"
 RENAMED = {"Experimental_LUMO_eV": "Experimental_LUMO_Derived_eV"}
-CHANGED = {"Split_Role", "Paper_Use", "Solvent_or_Conditions", "Oligomer_n", "Curation_Note"}
+CHANGED = {"Paper_Use", "Solvent_or_Conditions", "Oligomer_n", "Curation_Note"}
 
 
 @pytest.fixture(scope="module")
@@ -35,16 +35,16 @@ def test_derived_lumo_flagged(db):
              - pd.to_numeric(db.Experimental_Eg_eV[has]))
     assert resid.abs().max() < 1e-9
 
-DEPRECATED = ["Experimental_LUMO_eV", "Planarity_Proxy_Z_Range", "Split_Role_v1_3"]
+DEPRECATED = ["Experimental_LUMO_eV", "Planarity_Proxy_Z_Range"]
 
 
 def test_deprecated_aliases_keep_v13_code_working(db):
     v13 = pd.read_csv(V13, dtype=str, keep_default_na=False, na_values=[""])
-    assert db.columns[-3:].tolist() == DEPRECATED
+    assert db.columns[-2:].tolist() == DEPRECATED
     assert db.Experimental_LUMO_eV.fillna("").equals(db.Experimental_LUMO_Derived_eV.fillna(""))
     assert db.Experimental_LUMO_eV.fillna("").equals(v13.Experimental_LUMO_eV.fillna(""))
     assert db.Planarity_Proxy_Z_Range.fillna("").equals(v13.Planarity_Proxy_Z_Range.fillna(""))
-    assert db.Split_Role_v1_3.equals(v13.Split_Role)
+    assert db.Split_Role.equals(v13.Split_Role)  # unchanged: old filters on "External Validation" still work
     assert set(v13.columns) <= set(db.columns)
 
 
@@ -77,8 +77,12 @@ def test_conditions_placeholders_removed(db):
 def test_polymer_oligomer_n_and_roles(db):
     pol = db[db.Record_ID.str.startswith("POL_")]
     assert pol.Oligomer_n.notna().sum() == 1480 and pol.Oligomer_Termination.notna().all()
-    assert not db.Split_Role.eq("External Validation").any()
-    assert db.Split_Role.eq("Comparison Series").sum() == 400
+    assert not db.Collection_Role.eq("External Validation").any()
+    assert db.Collection_Role.eq("Comparison Series").sum() == 400
+    assert db.Split_Role.eq("External Validation").sum() == 400
+    same = db.Split_Role.ne("External Validation")
+    assert db.Collection_Role[same].equals(db.Split_Role[same])
+    assert db.columns.get_loc("Collection_Role") == db.columns.get_loc("Split_Role") + 1
 
 
 def test_same_level_range_flags(db):

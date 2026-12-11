@@ -11,25 +11,25 @@
   "3": 19,
   "6": 3
  },
- "split_role_renamed": 400,
+ "collection_role_relabelled": 400,
  "held_out_records": 197,
  "same_level_groups_flagged_records": 55,
  "deprecated_aliases": [
   "Experimental_LUMO_eV",
   "Planarity_Proxy_Z_Range",
-  "Split_Role_v1_3"
+  "Split_Role"
  ],
  "fields_removed": [],
  "fields_added": [
   "Backbone_Plane_Max_A",
   "Backbone_Plane_RMS_A",
+  "Collection_Role",
   "Experimental_LUMO_Basis",
   "Experimental_LUMO_Derived_eV",
   "Mean_Interring_Torsion_deg",
   "Model_Training_Use",
   "Oligomer_Termination",
   "Same_Level_Eg_Range_eV",
-  "Solvent_or_Conditions_Status",
-  "Split_Role_v1_3"
+  "Solvent_or_Conditions_Status"
  ]
 }

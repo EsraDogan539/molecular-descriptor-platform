@@ -18,15 +18,15 @@ No property value of v1.3 changes. The corrections are (see docs/DATABASE_CHANGE
      Solvent_or_Conditions_Status says whether conditions were reported.
   4. Oligomer_n of polymer-collection records: number of source repeat units in the computed oligomer (ratio of the
      ring counts of oligomer and source repeat unit; left empty when not an integer). Oligomer_Termination: methyl.
-  5. Split_Role "External Validation" becomes "Comparison Series" (the external collection is a set of systematic
+  5. New Collection_Role: Split_Role with "External Validation" relabelled "Comparison Series" (the external collection is a set of systematic
      oligomer series, not an independent validation set); Paper_Use texts are adjusted accordingly.
   6. Model_Training_Use: the polymers added in v1.3 (POL_1324-POL_1520) are a held-out set; the phrase
      "external test set" is removed from Paper_Use, so this field keeps that information explicit.
   7. Same_Level_Eg_Range_eV: range of the calculated Eg among records with the same standardized structure and
      the same method, basis set and conditions; ranges above 0.10 eV are noted in Curation_Note.
   8. Deprecated aliases for code written against v1.3, appended at the end of the table and removed in v2.0:
-     Experimental_LUMO_eV (copy of Experimental_LUMO_Derived_eV), Planarity_Proxy_Z_Range (v1.3 values) and
-     Split_Role_v1_3 (v1.3 role labels).
+     Experimental_LUMO_eV (copy of Experimental_LUMO_Derived_eV) and Planarity_Proxy_Z_Range (v1.3 values).
+     Split_Role itself keeps its v1.3 values and is deprecated in favour of Collection_Role.
 """
 
 import json
@@ -77,7 +77,7 @@ def oligomer_units(oligomer_smiles, monomer_smiles):
 DEPRECATED_ALIASES = {
     "Experimental_LUMO_eV": "alias of Experimental_LUMO_Derived_eV (derived as HOMO + optical gap, not measured)",
     "Planarity_Proxy_Z_Range": "v1.3 z-range of the source frame, not rotation invariant; use Backbone_Plane_RMS_A",
-    "Split_Role_v1_3": "Split_Role label as in v1.3 ('External Validation' for the external collection)",
+    "Split_Role": "kept unchanged with the v1.3 labels; the corrected role is Collection_Role",
 }
 
 
@@ -130,9 +130,11 @@ def main():
     report["polymer_oligomer_n"] = df.loc[pol, "Oligomer_n"].value_counts(dropna=False).to_dict()
 
     # 5. collection role
-    legacy_split_role = df.Split_Role.copy()
-    report["split_role_renamed"] = int(df.Split_Role.eq("External Validation").sum())
-    df.loc[df.Split_Role.eq("External Validation"), "Split_Role"] = "Comparison Series"
+    # Split_Role keeps its v1.3 labels (deprecated, so that existing code keeps working); the corrected role is
+    # the new Collection_Role, used by the app, the exports and the article.
+    role = df.Split_Role.replace({"External Validation": "Comparison Series"})
+    df.insert(df.columns.get_loc("Split_Role") + 1, "Collection_Role", role)
+    report["collection_role_relabelled"] = int(df.Split_Role.eq("External Validation").sum())
     df["Paper_Use"] = df.Paper_Use.replace(PAPER_USE)
 
     # 6. held-out marker for the polymers added in v1.3
@@ -160,7 +162,6 @@ def main():
     # 8. deprecated aliases for code written against v1.3 (appended at the end; removed in v2.0)
     df["Experimental_LUMO_eV"] = df.Experimental_LUMO_Derived_eV
     df["Planarity_Proxy_Z_Range"] = legacy_z_range
-    df["Split_Role_v1_3"] = legacy_split_role
     report["deprecated_aliases"] = list(DEPRECATED_ALIASES)
 
     assert len(df) == n0

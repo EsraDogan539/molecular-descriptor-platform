@@ -8,6 +8,7 @@
     "Dataset_Owner",
     "Dataset_Name",
     "Split_Role",
+    "Collection_Role",
     "Paper_Use",
     "Scope_Flag",
     "Source_Record_ID",
@@ -76,12 +77,11 @@
     "Model_Training_Use",
     "Same_Level_Eg_Range_eV",
     "Experimental_LUMO_eV",
-    "Planarity_Proxy_Z_Range",
-    "Split_Role_v1_3"
+    "Planarity_Proxy_Z_Range"
   ],
   "files": {
     "data/public/chalmoldb_records.csv": {
-      "sha256": "deaedbbb97fb899b8c4f5db6912fba74e469f28263e1d20cf901b68cf25bb666",
+      "sha256": "f359c7cbc134c86ad9cbd83580aa7326410fb1be98c6fe962af9334ffac8737b",
       "bytes": 7388174
     },
     "data/structures_3d_v1.sdf.gz": {
