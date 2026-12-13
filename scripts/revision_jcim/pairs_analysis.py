@@ -23,7 +23,8 @@ RNG = np.random.default_rng(20261211)
 NBOOT = 20000
 
 db = pd.read_csv(DB_PATH, low_memory=False)
-db = db.rename(columns={"Experimental_LUMO_Derived_eV": "Experimental_LUMO_eV"})
+if "Experimental_LUMO_Derived_eV" in db.columns:  # v1.4: drop the deprecated alias, use the renamed field
+    db = db.drop(columns=["Experimental_LUMO_eV"], errors="ignore").rename(columns={"Experimental_LUMO_Derived_eV": "Experimental_LUMO_eV"})
 pol = db[db.Record_ID.str.startswith("POL_")].copy()
 for c in ["Eg_eV", "HOMO_eV", "LUMO_eV", "Experimental_Eg_eV", "Experimental_HOMO_eV",
           "Experimental_LUMO_eV", "TDDFT_S1_eV", "Se_Count"]:
@@ -304,6 +305,9 @@ S["R1_4_dependence"] = {
 fl = S["R1_4_dependence"]["family_level_exp"]
 S["R1_4_dependence"]["family_sign_test_p_exp"] = sign_test(fl["families_negative"],
                                                            fl["families_negative"] + fl["families_positive"])
+flc = S["R1_2_subsets"]["full_and_same_source"]["exp_family_level"]
+S["R1_2_subsets"]["full_and_same_source"]["family_sign_test_p_exp"] = sign_test(
+    flc["families_negative"], flc["families_negative"] + flc["families_positive"])
 fam_tab = P.groupby("family_id").agg(n_pairs=("dEg_exp", "size"), n_Se=("Se_record", "nunique"),
                                      n_S=("S_record", "nunique"), exp_mean=("dEg_exp", "mean"),
                                      dft_mean=("dEg_dft", "mean"), Se_names=("Se_name", lambda s: ", ".join(sorted(set(s)))),
@@ -314,15 +318,20 @@ fam_tab.round(3).to_csv(OUT / "families.csv")
 def contingency(df, tol, coldft="dEg_dft"):
     def cls(x):
         return np.where(x < -tol, "lower", np.where(x > tol, "higher", "negligible"))
-    ce, cd = cls(df.dEg_exp.to_numpy()), cls(df[coldft].to_numpy())
+    df = df[df[coldft].notna()]
+    # differences of two-decimal source values carry floating-point noise (0.02 -> 0.020000000000000018);
+    # round before classifying so that "0.02 eV or less" is negligible as stated
+    ce, cd = cls(np.round(df.dEg_exp.to_numpy(), 6)), cls(np.round(df[coldft].to_numpy(), 6))
     tab = pd.crosstab(pd.Series(ce, name="exp"), pd.Series(cd, name="dft"))
     return tab
 
 
 def agreement(df, coldft="dEg_dft"):
-    e, t = df.dEg_exp.to_numpy(), df[coldft].to_numpy()
+    df = df[df[coldft].notna()]  # pairs in which both polymers have DFT values
+    e, t = np.round(df.dEg_exp.to_numpy(), 6), np.round(df[coldft].to_numpy(), 6)  # see contingency()
     from scipy.stats import pearsonr, spearmanr
-    res = {"same_sign_strict": round(float(np.mean(np.sign(e) == np.sign(t))), 3),
+    res = {"n_pairs_with_dft": int(len(df)),
+           "same_sign_strict": round(float(np.mean(np.sign(e) == np.sign(t))), 3),
            "baseline_always_lower": round(frac_neg(e), 3),
            "pearson_r": round(float(pearsonr(e, t)[0]), 3), "pearson_p": float(pearsonr(e, t)[1]),
            "spearman_rho": round(float(spearmanr(e, t)[0]), 3),

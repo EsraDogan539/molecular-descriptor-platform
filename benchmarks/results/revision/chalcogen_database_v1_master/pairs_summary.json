@@ -214,7 +214,8 @@
     "families_negative": 11,
     "families_positive": 2,
     "families_zero": 2
-   }
+   },
+   "family_sign_test_p_exp": 0.0225
   },
   "site_selenophene": {
    "label": "Se site: selenophene",
@@ -408,72 +409,75 @@
   "dft_exact_zero_pairs": 14,
   "dft_abs_lt_0.01": 22,
   "all_pairs": {
-   "same_sign_strict": 0.673,
-   "baseline_always_lower": 0.833,
-   "pearson_r": NaN,
-   "pearson_p": NaN,
-   "spearman_rho": NaN,
-   "mae_raw": NaN,
-   "mae_scaled_by_slope_0.56": NaN,
-   "mae_baseline_constant_mean": 0.051,
-   "mae_baseline_zero": 0.07,
+   "n_pairs_with_dft": 139,
+   "same_sign_strict": 0.784,
+   "baseline_always_lower": 0.842,
+   "pearson_r": 0.402,
+   "pearson_p": 9.425155085404081e-07,
+   "spearman_rho": 0.386,
+   "mae_raw": 0.054,
+   "mae_scaled_by_slope_0.56": 0.05,
+   "mae_baseline_constant_mean": 0.048,
+   "mae_baseline_zero": 0.067,
    "tol_0.02": {
-    "decisive_pairs": 83,
-    "agreement_decisive": 0.867,
-    "baseline_always_lower_decisive": 0.928,
-    "three_class_agreement": 0.519
+    "decisive_pairs": 77,
+    "agreement_decisive": 0.857,
+    "baseline_always_lower_decisive": 0.922,
+    "three_class_agreement": 0.576
    },
    "tol_0.05": {
-    "decisive_pairs": 55,
-    "agreement_decisive": 0.909,
-    "baseline_always_lower_decisive": 0.964,
-    "three_class_agreement": 0.605
+    "decisive_pairs": 46,
+    "agreement_decisive": 0.913,
+    "baseline_always_lower_decisive": 0.978,
+    "three_class_agreement": 0.619
    }
   },
   "all_pairs_groupmean_dft": {
-   "same_sign_strict": 0.679,
-   "baseline_always_lower": 0.833,
-   "pearson_r": NaN,
-   "pearson_p": NaN,
-   "spearman_rho": NaN,
-   "mae_raw": NaN,
-   "mae_scaled_by_slope_0.56": NaN,
-   "mae_baseline_constant_mean": 0.051,
-   "mae_baseline_zero": 0.07,
+   "n_pairs_with_dft": 142,
+   "same_sign_strict": 0.775,
+   "baseline_always_lower": 0.845,
+   "pearson_r": 0.412,
+   "pearson_p": 3.4874093343689216e-07,
+   "spearman_rho": 0.39,
+   "mae_raw": 0.053,
+   "mae_scaled_by_slope_0.56": 0.049,
+   "mae_baseline_constant_mean": 0.048,
+   "mae_baseline_zero": 0.067,
    "tol_0.02": {
-    "decisive_pairs": 83,
-    "agreement_decisive": 0.88,
-    "baseline_always_lower_decisive": 0.94,
-    "three_class_agreement": 0.543
+    "decisive_pairs": 77,
+    "agreement_decisive": 0.87,
+    "baseline_always_lower_decisive": 0.935,
+    "three_class_agreement": 0.592
    },
    "tol_0.05": {
-    "decisive_pairs": 57,
-    "agreement_decisive": 0.93,
-    "baseline_always_lower_decisive": 0.982,
-    "three_class_agreement": 0.611
+    "decisive_pairs": 48,
+    "agreement_decisive": 0.917,
+    "baseline_always_lower_decisive": 0.979,
+    "three_class_agreement": 0.62
    }
   },
   "controlled_subset": {
-   "same_sign_strict": 0.176,
-   "baseline_always_lower": 0.765,
-   "pearson_r": NaN,
-   "pearson_p": NaN,
-   "spearman_rho": NaN,
-   "mae_raw": NaN,
-   "mae_scaled_by_slope_0.56": NaN,
-   "mae_baseline_constant_mean": 0.072,
-   "mae_baseline_zero": 0.09,
+   "n_pairs_with_dft": 3,
+   "same_sign_strict": 1.0,
+   "baseline_always_lower": 1.0,
+   "pearson_r": 0.797,
+   "pearson_p": 0.41266171226130216,
+   "spearman_rho": 0.5,
+   "mae_raw": 0.081,
+   "mae_scaled_by_slope_0.56": 0.036,
+   "mae_baseline_constant_mean": 0.038,
+   "mae_baseline_zero": 0.067,
    "tol_0.02": {
     "decisive_pairs": 2,
     "agreement_decisive": 1.0,
     "baseline_always_lower_decisive": 1.0,
-    "three_class_agreement": 0.235
+    "three_class_agreement": 0.667
    },
    "tol_0.05": {
     "decisive_pairs": 2,
     "agreement_decisive": 1.0,
     "baseline_always_lower_decisive": 1.0,
-    "three_class_agreement": 0.412
+    "three_class_agreement": 0.667
    }
   },
   "contingency_strict": {
@@ -486,11 +490,6 @@
     "higher": 17,
     "lower": 106,
     "negligible": 2
-   },
-   "negligible": {
-    "higher": 3,
-    "lower": 18,
-    "negligible": 2
    }
   },
   "contingency_tol_0.02": {
@@ -501,13 +500,13 @@
    },
    "lower": {
     "higher": 6,
-    "lower": 72,
-    "negligible": 9
+    "lower": 66,
+    "negligible": 15
    },
    "negligible": {
-    "higher": 13,
-    "lower": 43,
-    "negligible": 12
+    "higher": 7,
+    "lower": 24,
+    "negligible": 14
    }
   },
   "contingency_tol_0.05": {
@@ -517,14 +516,14 @@
     "negligible": 1
    },
    "lower": {
-    "higher": 2,
-    "lower": 50,
-    "negligible": 14
+    "higher": 1,
+    "lower": 42,
+    "negligible": 23
    },
    "negligible": {
-    "higher": 7,
-    "lower": 37,
-    "negligible": 48
+    "higher": 3,
+    "lower": 22,
+    "negligible": 44
    }
   },
   "family_level": {

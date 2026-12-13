@@ -8,6 +8,7 @@ For identical-oligomer groups, records are compared pairwise (heavy-atom RMSD af
 alignment with symmetry, number of inter-ring bonds with a different syn/anti orientation).
 """
 import json
+import sys
 from itertools import combinations
 from pathlib import Path
 
@@ -21,7 +22,8 @@ HERE = Path(__file__).resolve().parent
 XYZ = HERE / "xyz"  # unzip data/sources/liu_2025_nanoscale/oligomer-xyz_opt_1096dp.zip here first
 OUT = Path(__file__).resolve().parents[2] / "benchmarks" / "results" / "revision"
 OUT.mkdir(parents=True, exist_ok=True)
-db = pd.read_csv(str(Path(__file__).resolve().parents[2] / "data/releases/chalcogen_database_v1_2.csv.gz"), low_memory=False)
+DB_PATH = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / "data/chalcogen_database_v1_master.csv.gz"
+db = pd.read_csv(DB_PATH, low_memory=False)
 pol = db[db.Record_ID.str.startswith("POL_")].set_index("Record_ID")
 
 
@@ -131,8 +133,15 @@ C = pd.DataFrame(comp)
 C["abs_dEg"] = C.dEg_dft.abs()
 C.round(4).to_csv(OUT / "identical_group_geometry_pairs.csv", index=False)
 from scipy.stats import spearmanr
+C["abs_dtwist"] = (C.twistA - C.twistB).abs()
+PLANAR = 0.01  # A, plane RMS below which a geometry counts as exactly planar
+one_planar = (C[["planeA", "planeB"]].min(axis=1) < PLANAR) & (C[["planeA", "planeB"]].max(axis=1) >= PLANAR)
 summ = {
+    "database": DB_PATH.name,
     "records_with_geometry": int(len(geo)),
+    "spearman_absdEg_vs_absdtwist": round(float(spearmanr(C.abs_dEg, C.abs_dtwist, nan_policy='omit')[0]), 3),
+    "n_absdEg_gt_0.10_one_planar_one_not": int((one_planar & (C.abs_dEg > 0.10)).sum()),
+    "share_geometries_planar_rms_lt_0.01": round(float((geo.plane_rms_A < PLANAR).mean()), 4),
     "pairwise_comparisons": int(len(C)),
     "spearman_absdEg_vs_rmsd": round(float(spearmanr(C.abs_dEg, C.heavy_rmsd_A, nan_policy='omit')[0]), 3),
     "spearman_absdEg_vs_flips": round(float(spearmanr(C.abs_dEg, C.syn_anti_flips)[0]), 3),
