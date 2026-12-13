@@ -1,18 +1,18 @@
 # ChalMolDB database changelog
 
-## Database v1.4 (unreleased, tag `db-v1.4`; DOI to be assigned)
+## Database v1.4 (2026-12-13, tag `db-v1.4`)
 
 Built from the Database v1.3 table (`data/releases/chalcogen_database_v1_3.csv.gz`) by
 `scripts/build_database_v1_4.py`. 5,276 records, as in v1.3. **No property value changes**; the corrections respond
 to the peer review of the ChalMolDB article (checked in `tests/test_database_v1_4.py`).
 
 **Derived experimental LUMO**
-- `Experimental_LUMO_eV` is renamed `Experimental_LUMO_Derived_eV`. For all 1,096 polymers of the Nagasawa et al.
+- New `Experimental_LUMO_Derived_eV` replaces `Experimental_LUMO_eV` (kept as a deprecated alias, see below). For all 1,096 polymers of the Nagasawa et al.
   compilation the LUMO equals HOMO (cyclic voltammetry) + optical gap; it is not an independent measurement.
   `Experimental_LUMO_Basis` states the derivation.
 
 **Planarity annotation**
-- `Planarity_Proxy_Z_Range` (range of z coordinates in the source frame; not rotation invariant) is removed.
+- `Planarity_Proxy_Z_Range` (range of z coordinates in the source frame; not rotation invariant) is deprecated (kept, see below).
 - New: `Backbone_Plane_RMS_A`, `Backbone_Plane_Max_A` (RMS and largest distance of the conjugated heavy atoms from
   their least-squares plane) and `Mean_Interring_Torsion_deg`, for all 4,211 records with attached coordinates
   (`structures_3d.planarity_descriptors`).
