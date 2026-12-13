@@ -200,7 +200,8 @@
     "families_negative": 3,
     "families_positive": 0,
     "families_zero": 0
-   }
+   },
+   "family_sign_test_p_exp": 0.25
   },
   "site_selenophene": {
    "label": "Se site: selenophene",
@@ -394,49 +395,51 @@
   "dft_exact_zero_pairs": 14,
   "dft_abs_lt_0.01": 22,
   "all_pairs": {
+   "n_pairs_with_dft": 139,
    "same_sign_strict": 0.784,
    "baseline_always_lower": 0.842,
    "pearson_r": 0.402,
-   "pearson_p": 9.425155085403939e-07,
-   "spearman_rho": 0.389,
+   "pearson_p": 9.425155085404081e-07,
+   "spearman_rho": 0.386,
    "mae_raw": 0.054,
    "mae_scaled_by_slope_0.56": 0.05,
    "mae_baseline_constant_mean": 0.048,
    "mae_baseline_zero": 0.067,
    "tol_0.02": {
-    "decisive_pairs": 83,
-    "agreement_decisive": 0.867,
-    "baseline_always_lower_decisive": 0.928,
-    "three_class_agreement": 0.59
+    "decisive_pairs": 77,
+    "agreement_decisive": 0.857,
+    "baseline_always_lower_decisive": 0.922,
+    "three_class_agreement": 0.576
    },
    "tol_0.05": {
-    "decisive_pairs": 55,
-    "agreement_decisive": 0.909,
-    "baseline_always_lower_decisive": 0.964,
-    "three_class_agreement": 0.647
+    "decisive_pairs": 46,
+    "agreement_decisive": 0.913,
+    "baseline_always_lower_decisive": 0.978,
+    "three_class_agreement": 0.619
    }
   },
   "all_pairs_groupmean_dft": {
+   "n_pairs_with_dft": 139,
    "same_sign_strict": 0.77,
    "baseline_always_lower": 0.842,
    "pearson_r": 0.414,
-   "pearson_p": 4.143575245621591e-07,
-   "spearman_rho": 0.394,
+   "pearson_p": 4.143645724933616e-07,
+   "spearman_rho": 0.391,
    "mae_raw": 0.053,
    "mae_scaled_by_slope_0.56": 0.049,
    "mae_baseline_constant_mean": 0.048,
    "mae_baseline_zero": 0.067,
    "tol_0.02": {
-    "decisive_pairs": 81,
-    "agreement_decisive": 0.877,
-    "baseline_always_lower_decisive": 0.938,
-    "three_class_agreement": 0.604
+    "decisive_pairs": 75,
+    "agreement_decisive": 0.867,
+    "baseline_always_lower_decisive": 0.933,
+    "three_class_agreement": 0.59
    },
    "tol_0.05": {
-    "decisive_pairs": 56,
-    "agreement_decisive": 0.929,
-    "baseline_always_lower_decisive": 0.982,
-    "three_class_agreement": 0.647
+    "decisive_pairs": 48,
+    "agreement_decisive": 0.917,
+    "baseline_always_lower_decisive": 0.979,
+    "three_class_agreement": 0.626
    }
   },
   "controlled_subset": null,
@@ -460,13 +463,13 @@
    },
    "lower": {
     "higher": 6,
-    "lower": 72,
-    "negligible": 9
+    "lower": 66,
+    "negligible": 15
    },
    "negligible": {
-    "higher": 10,
-    "lower": 25,
-    "negligible": 10
+    "higher": 7,
+    "lower": 24,
+    "negligible": 14
    }
   },
   "contingency_tol_0.05": {
@@ -476,14 +479,14 @@
     "negligible": 1
    },
    "lower": {
-    "higher": 2,
-    "lower": 50,
-    "negligible": 14
+    "higher": 1,
+    "lower": 42,
+    "negligible": 23
    },
    "negligible": {
-    "higher": 5,
-    "lower": 24,
-    "negligible": 40
+    "higher": 3,
+    "lower": 22,
+    "negligible": 44
    }
   },
   "family_level": {

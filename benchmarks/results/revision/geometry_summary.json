@@ -1,0 +1,55 @@
+{
+ "database": "chalcogen_database_v1_master.csv.gz",
+ "records_with_geometry": 1064,
+ "spearman_absdEg_vs_absdtwist": 0.69,
+ "n_absdEg_gt_0.10_one_planar_one_not": 13,
+ "share_geometries_planar_rms_lt_0.01": 0.0686,
+ "pairwise_comparisons": 563,
+ "spearman_absdEg_vs_rmsd": 0.616,
+ "spearman_absdEg_vs_flips": 0.514,
+ "share_flip_when_absdEg_gt_0.10": 0.423,
+ "share_flip_when_absdEg_lt_0.02": 0.429,
+ "n_absdEg_gt_0.10": 26,
+ "POL_0130_vs_POL_0280": [
+  {
+   "InChIKey": "WXLPLOFCWZQZET-UHFFFAOYSA-N",
+   "A": "POL_0130",
+   "B": "POL_0280",
+   "dEg_dft": 0.225,
+   "heavy_rmsd_A": 0.41,
+   "syn_anti_flips": 0,
+   "max_twist_diff_deg": 10.371,
+   "planeA": 0.177,
+   "planeB": 0.001,
+   "twistA": 9.344,
+   "twistB": 0.03,
+   "abs_dEg": 0.225,
+   "abs_dtwist": 9.314
+  }
+ ],
+ "planarity_vs_zrange_spearman": 0.149,
+ "geo_0130": {
+  "plane_rms_A": 0.177,
+  "plane_max_A": 0.457,
+  "n_interring": 3.0,
+  "mean_interring_twist_deg": 9.344,
+  "max_interring_twist_deg": 10.383,
+  "z_range_A": 18.843
+ },
+ "geo_0280": {
+  "plane_rms_A": 0.001,
+  "plane_max_A": 0.003,
+  "n_interring": 3.0,
+  "mean_interring_twist_deg": 0.03,
+  "max_interring_twist_deg": 0.049,
+  "z_range_A": 19.191
+ },
+ "geo_0133": {
+  "plane_rms_A": 0.002,
+  "plane_max_A": 0.004,
+  "n_interring": 3.0,
+  "mean_interring_twist_deg": 0.049,
+  "max_interring_twist_deg": 0.076,
+  "z_range_A": 15.853
+ }
+}
