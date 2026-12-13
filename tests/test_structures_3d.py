@@ -74,7 +74,8 @@ def test_attribution_is_per_collection():
 def test_geometry_descriptors_reproduce_database_values():
     from structures_3d import geometry_descriptors, load_all_structure_blocks, molblock_atoms
 
-    db = pd.read_csv("data/chalcogen_database_v1_master.csv.gz", low_memory=False)
+    # legacy coordinate fields, as released up to Database v1.3 (Planarity_Proxy_Z_Range was replaced in v1.4)
+    db = pd.read_csv("data/releases/chalcogen_database_v1_3.csv.gz", low_memory=False)
     blocks = load_all_structure_blocks()
     cols = ["Planarity_Proxy_Z_Range", "Radius_of_Gyration", "Max_Interatomic_Distance",
             "Mean_Interatomic_Distance", "Std_Interatomic_Distance"]

@@ -1,0 +1,85 @@
+{
+ "unique_structures_per_element": {
+  "S": {
+   "records": 4316,
+   "unique_InChIKeys": 3787,
+   "by_collection_unique": {
+    "ERO": 2683,
+    "HAK": 83,
+    "LIT": 5,
+    "POL": 1016
+   },
+   "records_without_structure": 0
+  },
+  "Se": {
+   "records": 819,
+   "unique_InChIKeys": 675,
+   "by_collection_unique": {
+    "ERO": 517,
+    "HAK": 83,
+    "LIT": 8,
+    "POL": 67
+   },
+   "records_without_structure": 0
+  },
+  "Te": {
+   "records": 199,
+   "unique_InChIKeys": 92,
+   "by_collection_unique": {
+    "HAK": 84,
+    "LIT": 8
+   },
+   "records_without_structure": 0
+  },
+  "Te_any_incl_repeat_unit_records": 211
+ },
+ "total_unique_InChIKeys": 4229,
+ "polymer_oligomer_n": {
+  "integer_share": 0.9697656840513983,
+  "distribution": {
+   "2.0": 974,
+   "1.0": 287,
+   "3.0": 19,
+   "1.64": 12,
+   "1.38": 7,
+   "1.27": 5,
+   "1.56": 4,
+   "6.0": 3,
+   "1.33": 3,
+   "1.2": 2
+  }
+ },
+ "fig5a": {
+  "direction": "Experimental_Eg = a * DFT_gap + b (least squares, x = DFT)",
+  "a": 0.56,
+  "b": 0.464,
+  "in_sample_MAE": 0.1135,
+  "grouped_5fold_heldout_MAE_mean_sd_20repeats": {
+   "InChIKey": [
+    0.1139,
+    0.0002
+   ],
+   "Se->S backbone": [
+    0.1139,
+    0.0002
+   ]
+  },
+  "baseline_MAE_constant_mean": 0.1675
+ },
+ "placeholders": {
+  "Solvent_or_Conditions": {
+   "ERO": 3088,
+   "POL": 1323
+  },
+  "Method": {},
+  "Basis_Set": {},
+  "Source_URL": {},
+  "Reference": {}
+ },
+ "Oligomer_n_missing_by_coll": {
+  "ERO": 3088,
+  "HAK": 0,
+  "LIT": 0,
+  "POL": 1323
+ }
+}

@@ -23,7 +23,7 @@ def public_collection_label(split_role=None, dataset_owner=None):
     role = "" if split_role is None or pd.isna(split_role) else str(split_role).strip()
     if role == "Development/Training":
         return "Development collection"
-    if role == "External Validation":
+    if role in ("Comparison Series", "External Validation"):
         return "External literature collection"
     if role == "Experimental Benchmark":
         return "Polymer literature collection"

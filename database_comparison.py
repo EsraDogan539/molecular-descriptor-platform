@@ -104,8 +104,8 @@ def comparison_export(
         },
         {
             "Field": "Collection source",
-            "Reference": public_collection_label(reference_row.get("Split_Role"), reference_row.get("Dataset_Owner")),
-            "Candidate": public_collection_label(candidate_row.get("Split_Role"), candidate_row.get("Dataset_Owner")),
+            "Reference": public_collection_label(reference_row.get("Collection_Role", reference_row.get("Split_Role")), reference_row.get("Dataset_Owner")),
+            "Candidate": public_collection_label(candidate_row.get("Collection_Role", candidate_row.get("Split_Role")), candidate_row.get("Dataset_Owner")),
             "Candidate - Reference": None,
         },
         {

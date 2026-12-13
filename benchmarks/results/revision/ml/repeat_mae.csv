@@ -1,0 +1,281 @@
+scheme,repeat,representation,n_validated,coverage,MAE
+donor,0,Mean,3086,1.0,0.41397371001258415
+donor,0,D/A one-hot,3086,1.0,0.22927506885161725
+donor,0,General,3086,1.0,0.28267226687470276
+donor,0,Chalcogen-aware (19),3086,1.0,0.25163880124243776
+donor,0,Elemental (9),3086,1.0,0.3714536522336355
+donor,0,Local environment (6),3086,1.0,0.3271306635185979
+donor,0,Physical (12),3086,1.0,0.3060578246636616
+donor,0,General + elemental,3086,1.0,0.27997499279951543
+donor,0,General + conjugation,3086,1.0,0.2773143884261472
+donor,0,General + local,3086,1.0,0.24948308205413816
+donor,0,General + elemental + local,3086,1.0,0.2543399006045917
+donor,0,General + physical,3086,1.0,0.2585483074486214
+donor,0,Combined (40),3086,1.0,0.24119668654328727
+donor,0,Combined + physical,3086,1.0,0.24337685630949146
+donor,1,Mean,3086,1.0,0.4091855250993955
+donor,1,D/A one-hot,3086,1.0,0.2210267251969274
+donor,1,General,3086,1.0,0.27994854783801454
+donor,1,Chalcogen-aware (19),3086,1.0,0.25040939264761775
+donor,1,Elemental (9),3086,1.0,0.370690977893864
+donor,1,Local environment (6),3086,1.0,0.32307874628830696
+donor,1,Physical (12),3086,1.0,0.30191113129174485
+donor,1,General + elemental,3086,1.0,0.2758810818602833
+donor,1,General + conjugation,3086,1.0,0.27628027743596284
+donor,1,General + local,3086,1.0,0.24233319480074217
+donor,1,General + elemental + local,3086,1.0,0.24371256399885213
+donor,1,General + physical,3086,1.0,0.2467792895740823
+donor,1,Combined (40),3086,1.0,0.23398435081433475
+donor,1,Combined + physical,3086,1.0,0.23351393583724936
+donor,2,Mean,3086,1.0,0.40960496552803616
+donor,2,D/A one-hot,3086,1.0,0.22073040586525228
+donor,2,General,3086,1.0,0.2857225327763511
+donor,2,Chalcogen-aware (19),3086,1.0,0.2527882635339179
+donor,2,Elemental (9),3086,1.0,0.37367618788719054
+donor,2,Local environment (6),3086,1.0,0.3250720080689228
+donor,2,Physical (12),3086,1.0,0.30346131600728654
+donor,2,General + elemental,3086,1.0,0.28427029868158427
+donor,2,General + conjugation,3086,1.0,0.2790242978469814
+donor,2,General + local,3086,1.0,0.2535158694649633
+donor,2,General + elemental + local,3086,1.0,0.25410513242688926
+donor,2,General + physical,3086,1.0,0.2600207649650376
+donor,2,Combined (40),3086,1.0,0.245636209487119
+donor,2,Combined + physical,3086,1.0,0.24656372258138753
+donor,3,Mean,3086,1.0,0.4103960810416737
+donor,3,D/A one-hot,3086,1.0,0.2216348279808835
+donor,3,General,3086,1.0,0.30132623684898324
+donor,3,Chalcogen-aware (19),3086,1.0,0.2518463588471725
+donor,3,Elemental (9),3086,1.0,0.3781900635252018
+donor,3,Local environment (6),3086,1.0,0.3250311567246739
+donor,3,Physical (12),3086,1.0,0.32299423232358293
+donor,3,General + elemental,3086,1.0,0.29347598594632895
+donor,3,General + conjugation,3086,1.0,0.28877336260348735
+donor,3,General + local,3086,1.0,0.2638341634530706
+donor,3,General + elemental + local,3086,1.0,0.26356848398435817
+donor,3,General + physical,3086,1.0,0.26942383697721883
+donor,3,Combined (40),3086,1.0,0.25718368034742534
+donor,3,Combined + physical,3086,1.0,0.2539811371056315
+donor,4,Mean,3086,1.0,0.4121335006042513
+donor,4,D/A one-hot,3086,1.0,0.2244742593323464
+donor,4,General,3086,1.0,0.28511887325662155
+donor,4,Chalcogen-aware (19),3086,1.0,0.270118462511227
+donor,4,Elemental (9),3086,1.0,0.37418734852849295
+donor,4,Local environment (6),3086,1.0,0.3287738938055823
+donor,4,Physical (12),3086,1.0,0.3153782170145526
+donor,4,General + elemental,3086,1.0,0.2806142835392411
+donor,4,General + conjugation,3086,1.0,0.2807491614634402
+donor,4,General + local,3086,1.0,0.2578701009244616
+donor,4,General + elemental + local,3086,1.0,0.25403639160661823
+donor,4,General + physical,3086,1.0,0.25979541683052393
+donor,4,Combined (40),3086,1.0,0.24969084694924298
+donor,4,Combined + physical,3086,1.0,0.2487965940880519
+acceptor,0,Mean,3086,1.0,0.41172902062501804
+acceptor,0,D/A one-hot,3086,1.0,0.3515834052789041
+acceptor,0,General,3086,1.0,0.301598227443255
+acceptor,0,Chalcogen-aware (19),3086,1.0,0.31432254156816275
+acceptor,0,Elemental (9),3086,1.0,0.39245325992161967
+acceptor,0,Local environment (6),3086,1.0,0.36138693520301823
+acceptor,0,Physical (12),3086,1.0,0.36394349642134555
+acceptor,0,General + elemental,3086,1.0,0.29800085125134385
+acceptor,0,General + conjugation,3086,1.0,0.29346389466509815
+acceptor,0,General + local,3086,1.0,0.29822109497725463
+acceptor,0,General + elemental + local,3086,1.0,0.288119060152374
+acceptor,0,General + physical,3086,1.0,0.30178537363496133
+acceptor,0,Combined (40),3086,1.0,0.2881700868295705
+acceptor,0,Combined + physical,3086,1.0,0.29612544122349066
+acceptor,1,Mean,3086,1.0,0.4126003542806658
+acceptor,1,D/A one-hot,3086,1.0,0.35304881477853756
+acceptor,1,General,3086,1.0,0.29098360770489196
+acceptor,1,Chalcogen-aware (19),3086,1.0,0.3084501878725795
+acceptor,1,Elemental (9),3086,1.0,0.38661959743598645
+acceptor,1,Local environment (6),3086,1.0,0.34932283838938366
+acceptor,1,Physical (12),3086,1.0,0.3656323047556083
+acceptor,1,General + elemental,3086,1.0,0.29357089531272396
+acceptor,1,General + conjugation,3086,1.0,0.28602246033570494
+acceptor,1,General + local,3086,1.0,0.27384619565753604
+acceptor,1,General + elemental + local,3086,1.0,0.27071540532868016
+acceptor,1,General + physical,3086,1.0,0.2933385571446298
+acceptor,1,Combined (40),3086,1.0,0.2657638911919313
+acceptor,1,Combined + physical,3086,1.0,0.28398448721733266
+acceptor,2,Mean,3086,1.0,0.40908499891990463
+acceptor,2,D/A one-hot,3086,1.0,0.3485701193579005
+acceptor,2,General,3086,1.0,0.28951951138144477
+acceptor,2,Chalcogen-aware (19),3086,1.0,0.30576083029645773
+acceptor,2,Elemental (9),3086,1.0,0.3929132617899288
+acceptor,2,Local environment (6),3086,1.0,0.3474686998341326
+acceptor,2,Physical (12),3086,1.0,0.3643730290121226
+acceptor,2,General + elemental,3086,1.0,0.28794418153414475
+acceptor,2,General + conjugation,3086,1.0,0.2813861025532582
+acceptor,2,General + local,3086,1.0,0.27806019248000197
+acceptor,2,General + elemental + local,3086,1.0,0.27722389703333544
+acceptor,2,General + physical,3086,1.0,0.29866714845342135
+acceptor,2,Combined (40),3086,1.0,0.27534990817032057
+acceptor,2,Combined + physical,3086,1.0,0.2885895271134343
+acceptor,3,Mean,3086,1.0,0.4185111812312896
+acceptor,3,D/A one-hot,3086,1.0,0.36077806020983627
+acceptor,3,General,3086,1.0,0.2836920330087435
+acceptor,3,Chalcogen-aware (19),3086,1.0,0.295060512486901
+acceptor,3,Elemental (9),3086,1.0,0.4081498561282131
+acceptor,3,Local environment (6),3086,1.0,0.33502679071471886
+acceptor,3,Physical (12),3086,1.0,0.3515282843771901
+acceptor,3,General + elemental,3086,1.0,0.2914432225443827
+acceptor,3,General + conjugation,3086,1.0,0.2770724539082689
+acceptor,3,General + local,3086,1.0,0.268866956928001
+acceptor,3,General + elemental + local,3086,1.0,0.26798320304496553
+acceptor,3,General + physical,3086,1.0,0.28075039025798804
+acceptor,3,Combined (40),3086,1.0,0.2609376865957165
+acceptor,3,Combined + physical,3086,1.0,0.26913688852370504
+acceptor,4,Mean,3086,1.0,0.41495716900461815
+acceptor,4,D/A one-hot,3086,1.0,0.35615423345877545
+acceptor,4,General,3086,1.0,0.28863880535201875
+acceptor,4,Chalcogen-aware (19),3086,1.0,0.3082333041820687
+acceptor,4,Elemental (9),3086,1.0,0.39062041875257764
+acceptor,4,Local environment (6),3086,1.0,0.354502013177245
+acceptor,4,Physical (12),3086,1.0,0.36636392083220315
+acceptor,4,General + elemental,3086,1.0,0.2802161962430265
+acceptor,4,General + conjugation,3086,1.0,0.2794236352558371
+acceptor,4,General + local,3086,1.0,0.27815505730961365
+acceptor,4,General + elemental + local,3086,1.0,0.27428406106514475
+acceptor,4,General + physical,3086,1.0,0.2956258305604679
+acceptor,4,Combined (40),3086,1.0,0.2673008105082385
+acceptor,4,Combined + physical,3086,1.0,0.2831035004735466
+grid,0,Mean,3086,1.0,0.4182562783361497
+grid,0,D/A one-hot,3086,1.0,0.41832524150513195
+grid,0,General,3086,1.0,0.3787119685369455
+grid,0,Chalcogen-aware (19),3086,1.0,0.3448305938856949
+grid,0,Elemental (9),3086,1.0,0.4037119354123445
+grid,0,Local environment (6),3086,1.0,0.36688051349475237
+grid,0,Physical (12),3086,1.0,0.3656369184315719
+grid,0,General + elemental,3086,1.0,0.3795172849281297
+grid,0,General + conjugation,3086,1.0,0.3740188272704337
+grid,0,General + local,3086,1.0,0.35068896059200905
+grid,0,General + elemental + local,3086,1.0,0.35046072918806737
+grid,0,General + physical,3086,1.0,0.3529875088331083
+grid,0,Combined (40),3086,1.0,0.3398735226589087
+grid,0,Combined + physical,3086,1.0,0.34632421440985106
+grid,1,Mean,3086,1.0,0.41209571811055695
+grid,1,D/A one-hot,3086,1.0,0.4121882743339261
+grid,1,General,3086,1.0,0.3680996277316175
+grid,1,Chalcogen-aware (19),3086,1.0,0.3489324124734499
+grid,1,Elemental (9),3086,1.0,0.41289342089895664
+grid,1,Local environment (6),3086,1.0,0.3677607311250608
+grid,1,Physical (12),3086,1.0,0.38839489519152887
+grid,1,General + elemental,3086,1.0,0.3716940501980241
+grid,1,General + conjugation,3086,1.0,0.3651166427176495
+grid,1,General + local,3086,1.0,0.3603115539884882
+grid,1,General + elemental + local,3086,1.0,0.3608394357553038
+grid,1,General + physical,3086,1.0,0.3740881151827121
+grid,1,Combined (40),3086,1.0,0.3530310991204609
+grid,1,Combined + physical,3086,1.0,0.36452070787060215
+grid,2,Mean,3086,1.0,0.41027699398024525
+grid,2,D/A one-hot,3086,1.0,0.4103538164760692
+grid,2,General,3086,1.0,0.36736173812739636
+grid,2,Chalcogen-aware (19),3086,1.0,0.3476023383248503
+grid,2,Elemental (9),3086,1.0,0.4077514286283146
+grid,2,Local environment (6),3086,1.0,0.3583088493771408
+grid,2,Physical (12),3086,1.0,0.371104523084486
+grid,2,General + elemental,3086,1.0,0.3665418043789199
+grid,2,General + conjugation,3086,1.0,0.36056793011058524
+grid,2,General + local,3086,1.0,0.34412424203831393
+grid,2,General + elemental + local,3086,1.0,0.34130582528729286
+grid,2,General + physical,3086,1.0,0.35591597803915376
+grid,2,Combined (40),3086,1.0,0.3367872550278526
+grid,2,Combined + physical,3086,1.0,0.3471357562090391
+grid,3,Mean,3086,1.0,0.4140237546499415
+grid,3,D/A one-hot,3086,1.0,0.4140929321744329
+grid,3,General,3086,1.0,0.3901763261265486
+grid,3,Chalcogen-aware (19),3086,1.0,0.35365693138417736
+grid,3,Elemental (9),3086,1.0,0.41441823919764764
+grid,3,Local environment (6),3086,1.0,0.3695385777320515
+grid,3,Physical (12),3086,1.0,0.38969839224112385
+grid,3,General + elemental,3086,1.0,0.3907763498954501
+grid,3,General + conjugation,3086,1.0,0.3901651354216393
+grid,3,General + local,3086,1.0,0.371033125863553
+grid,3,General + elemental + local,3086,1.0,0.3674591604658314
+grid,3,General + physical,3086,1.0,0.3814470661828096
+grid,3,Combined (40),3086,1.0,0.3650375264821501
+grid,3,Combined + physical,3086,1.0,0.3775345877334387
+grid,4,Mean,3086,1.0,0.41428536595677257
+grid,4,D/A one-hot,3086,1.0,0.4143043032392965
+grid,4,General,3086,1.0,0.3776087321958042
+grid,4,Chalcogen-aware (19),3086,1.0,0.3643276625487475
+grid,4,Elemental (9),3086,1.0,0.40103496247274134
+grid,4,Local environment (6),3086,1.0,0.3681047548283116
+grid,4,Physical (12),3086,1.0,0.3885883649462133
+grid,4,General + elemental,3086,1.0,0.37441365484875766
+grid,4,General + conjugation,3086,1.0,0.37475710111533983
+grid,4,General + local,3086,1.0,0.36574976882821836
+grid,4,General + elemental + local,3086,1.0,0.3658591971920159
+grid,4,General + physical,3086,1.0,0.3679061619013912
+grid,4,Combined (40),3086,1.0,0.3585226604039532
+grid,4,Combined + physical,3086,1.0,0.3607560888225311
+inchikey,0,Mean,3086,1.0,0.40879944137813623
+inchikey,0,D/A one-hot,3086,1.0,0.08056264847387624
+inchikey,0,General,3086,1.0,0.19555349543300388
+inchikey,0,Chalcogen-aware (19),3086,1.0,0.21096482631465296
+inchikey,0,Elemental (9),3086,1.0,0.360230203961462
+inchikey,0,Local environment (6),3086,1.0,0.31982379405420813
+inchikey,0,Physical (12),3086,1.0,0.29330664666728024
+inchikey,0,General + elemental,3086,1.0,0.1909623257567825
+inchikey,0,General + conjugation,3086,1.0,0.18869593173952534
+inchikey,0,General + local,3086,1.0,0.17061536367649266
+inchikey,0,General + elemental + local,3086,1.0,0.17043879883487428
+inchikey,0,General + physical,3086,1.0,0.1812625077052435
+inchikey,0,Combined (40),3086,1.0,0.16080112745640052
+inchikey,0,Combined + physical,3086,1.0,0.16879761103050195
+inchikey,1,Mean,3086,1.0,0.4086874597931186
+inchikey,1,D/A one-hot,3086,1.0,0.08096601518211773
+inchikey,1,General,3086,1.0,0.19950278513193037
+inchikey,1,Chalcogen-aware (19),3086,1.0,0.2137664205849846
+inchikey,1,Elemental (9),3086,1.0,0.35990302364159493
+inchikey,1,Local environment (6),3086,1.0,0.3190385619452743
+inchikey,1,Physical (12),3086,1.0,0.2948800695292979
+inchikey,1,General + elemental,3086,1.0,0.19146874609824704
+inchikey,1,General + conjugation,3086,1.0,0.1913702351974517
+inchikey,1,General + local,3086,1.0,0.17300121915648406
+inchikey,1,General + elemental + local,3086,1.0,0.17361737253738668
+inchikey,1,General + physical,3086,1.0,0.18256124276234495
+inchikey,1,Combined (40),3086,1.0,0.16410451508434146
+inchikey,1,Combined + physical,3086,1.0,0.16948913519703931
+inchikey,2,Mean,3086,1.0,0.40877029814501903
+inchikey,2,D/A one-hot,3086,1.0,0.08077956352578478
+inchikey,2,General,3086,1.0,0.19752292314927453
+inchikey,2,Chalcogen-aware (19),3086,1.0,0.21507934285435953
+inchikey,2,Elemental (9),3086,1.0,0.36195027229162235
+inchikey,2,Local environment (6),3086,1.0,0.3194760047819443
+inchikey,2,Physical (12),3086,1.0,0.2946973734529635
+inchikey,2,General + elemental,3086,1.0,0.19297412297165153
+inchikey,2,General + conjugation,3086,1.0,0.19110426219704826
+inchikey,2,General + local,3086,1.0,0.17370727323500953
+inchikey,2,General + elemental + local,3086,1.0,0.1744398469393218
+inchikey,2,General + physical,3086,1.0,0.18445001156433014
+inchikey,2,Combined (40),3086,1.0,0.1646949033851574
+inchikey,2,Combined + physical,3086,1.0,0.17246029987188355
+inchikey,3,Mean,3086,1.0,0.4087774175464692
+inchikey,3,D/A one-hot,3086,1.0,0.08014909809144917
+inchikey,3,General,3086,1.0,0.19760017636296784
+inchikey,3,Chalcogen-aware (19),3086,1.0,0.21543388097550448
+inchikey,3,Elemental (9),3086,1.0,0.36499396942602963
+inchikey,3,Local environment (6),3086,1.0,0.3209431942011746
+inchikey,3,Physical (12),3086,1.0,0.29538559410092247
+inchikey,3,General + elemental,3086,1.0,0.1908470959155391
+inchikey,3,General + conjugation,3086,1.0,0.19042793744410466
+inchikey,3,General + local,3086,1.0,0.17456346900125577
+inchikey,3,General + elemental + local,3086,1.0,0.1731922113270664
+inchikey,3,General + physical,3086,1.0,0.18333031474877023
+inchikey,3,Combined (40),3086,1.0,0.1633396159004933
+inchikey,3,Combined + physical,3086,1.0,0.17080095887968466
+inchikey,4,Mean,3086,1.0,0.4086667664655184
+inchikey,4,D/A one-hot,3086,1.0,0.08074232614881004
+inchikey,4,General,3086,1.0,0.19635732049467589
+inchikey,4,Chalcogen-aware (19),3086,1.0,0.21374732442023675
+inchikey,4,Elemental (9),3086,1.0,0.36390360968203245
+inchikey,4,Local environment (6),3086,1.0,0.3199964421346891
+inchikey,4,Physical (12),3086,1.0,0.29209566023646
+inchikey,4,General + elemental,3086,1.0,0.1915854767939604
+inchikey,4,General + conjugation,3086,1.0,0.1892259019211196
+inchikey,4,General + local,3086,1.0,0.17133247160207832
+inchikey,4,General + elemental + local,3086,1.0,0.1715563219520485
+inchikey,4,General + physical,3086,1.0,0.18046088011925698
+inchikey,4,Combined (40),3086,1.0,0.16425949147999108
+inchikey,4,Combined + physical,3086,1.0,0.16973193382890892

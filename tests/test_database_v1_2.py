@@ -5,7 +5,7 @@ import gzip
 import pandas as pd
 import pytest
 
-DB = "data/chalcogen_database_v1_master.csv.gz"
+DB = "data/releases/chalcogen_database_v1_2.csv.gz"  # archived release
 V11 = "data/releases/chalcogen_database_v1_1.csv.gz"
 V12 = "data/releases/chalcogen_database_v1_2.csv.gz"
 POLY_SDF = "data/structures_3d_polymer.sdf.gz"

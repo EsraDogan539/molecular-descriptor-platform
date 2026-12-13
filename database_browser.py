@@ -95,6 +95,11 @@ def _load_curated_database(signature):
     return pd.DataFrame(), True, None
 
 
+def _role_column(df):
+    """Collection role column: Collection_Role from Database v1.4 on, Split_Role in older releases."""
+    return "Collection_Role" if "Collection_Role" in df.columns else "Split_Role"
+
+
 def _safe_unique(df, column):
     if column not in df.columns:
         return []
@@ -116,7 +121,7 @@ def _display_role(value):
     text = _display_value(value)
     if text == "Development/Training":
         return "Development"
-    if text == "External Validation":
+    if text in ("Comparison Series", "External Validation"):
         return "External"
     if text == "Experimental Benchmark":
         return "Polymer"
@@ -135,7 +140,7 @@ def _display_scope(value):
 
 
 def _display_collection(row):
-    role = _display_role(row.get("Split_Role"))
+    role = _display_role(row.get("Collection_Role", row.get("Split_Role")))
     if role == "Development":
         return "Development collection"
     if role == "External":
@@ -226,9 +231,12 @@ def level_of_theory(row):
     basis = row.get("Basis_Set")
     level = f"{method}/{basis}" if pd.notna(basis) and str(basis).strip() else str(method)
     conditions = row.get("Solvent_or_Conditions")
+    status = row.get("Solvent_or_Conditions_Status")
     if pd.notna(conditions) and str(conditions).strip():
         conditions = str(conditions)
         level += f", solvation {conditions}" if conditions == "not stated in source" else f", {conditions}"
+    elif pd.notna(status) and str(status).strip() == "not stated in source":
+        level += ", solvation not stated in source"
     return level
 
 
@@ -297,7 +305,7 @@ def _render_record_detail(row):
             e3.metric("Eg (eV)", _display_value(row.get("Eg_eV"), 3))
             e4.metric("Exp. Eg (eV)", _display_value(row.get("Experimental_Eg_eV"), 3))
             extra = [(label, row.get(col)) for label, col in (
-                ("Exp. HOMO (eV)", "Experimental_HOMO_eV"), ("Exp. LUMO (eV)", "Experimental_LUMO_eV"),
+                ("Exp. HOMO (eV)", "Experimental_HOMO_eV"), ("Exp. LUMO, derived (eV)", "Experimental_LUMO_Derived_eV"),
                 ("TD-DFT S1 (eV)", "TDDFT_S1_eV")) if pd.notna(pd.to_numeric(row.get(col), errors="coerce"))]
             if extra:
                 for col, (label, value) in zip(st.columns(4), extra):
@@ -335,7 +343,7 @@ def _render_record_detail(row):
               <div class="detail-subcard">
                 <div class="detail-section-title">Provenance</div>
                 <div class="compact-fields provenance-fields">
-                  <div><span>Collection source</span><strong>{html.escape(str(public_collection_label(row.get("Split_Role"), row.get("Dataset_Owner"))))}</strong></div>
+                  <div><span>Collection source</span><strong>{html.escape(str(public_collection_label(row.get("Collection_Role", row.get("Split_Role")), row.get("Dataset_Owner"))))}</strong></div>
                   <div><span>Donor / Acceptor</span><strong>{html.escape(donor_acceptor)}</strong></div>
                   <div><span>Method</span><strong>{html.escape(str(_display_method(row.get("Method"))))}</strong></div>
                   <div><span>Basis set</span><strong>{html.escape(str(_display_value(row.get("Basis_Set"))))}</strong></div>
@@ -351,11 +359,16 @@ def _render_record_detail(row):
                 reference_column = available_reference_column(row_df)
                 metadata = {
                     "Collection": collection,
-                    "Collection source": public_collection_label(row.get("Split_Role"), row.get("Dataset_Owner")),
+                    "Collection source": public_collection_label(row.get("Collection_Role", row.get("Split_Role")), row.get("Dataset_Owner")),
                     "Scope": _display_scope(row.get("Scope_Flag")),
                     "Unit type": row.get("Unit_Type"),
                     "Oligomer n": row.get("Oligomer_n"),
-                    "Conditions": row.get("Solvent_or_Conditions"),
+                    "Conditions": (row.get("Solvent_or_Conditions")
+                                   if pd.notna(row.get("Solvent_or_Conditions"))
+                                   else row.get("Solvent_or_Conditions_Status")),
+                    "Oligomer termination": row.get("Oligomer_Termination"),
+                    "Same-level Eg range (eV)": row.get("Same_Level_Eg_Range_eV"),
+                    "Exp. LUMO basis": row.get("Experimental_LUMO_Basis"),
                     "Structure availability": row.get("Structure_Availability"),
                     "Curation status": row.get("Curation_Status"),
                     "Curation note": row.get("Curation_Note"),
@@ -673,9 +686,9 @@ def _render_statistics(df):
     stat1, stat2 = st.columns(2, gap="medium")
 
     with stat1:
-        if "Split_Role" in df.columns:
+        if _role_column(df) in df.columns:
             with st.container(border=True):
-                role = df["Split_Role"].map(_display_role).value_counts()
+                role = df[_role_column(df)].map(_display_role).value_counts()
                 fig, ax = plt.subplots(figsize=(5.2, 2.55))
                 fig.patch.set_facecolor("#FFFFFF")
                 x = list(range(len(role)))
@@ -803,7 +816,7 @@ def _apply_replay_manifest_to_session(manifest, df):
         _clamp(config.get("maximum_results", 50), 1, 250)
     )
 
-    split_options = ["All"] + _safe_unique(df, "Split_Role")
+    split_options = ["All"] + _safe_unique(df, _role_column(df))
     scope_options = ["All"] + _safe_unique(df, "Scope_Flag")
     chalcogen_options = ["All"] + _safe_unique(df, "Chalcogen_Type")
 
@@ -1161,7 +1174,7 @@ def display_database_browser():
 
     f1, f2, f3, f4, f5 = st.columns(5)
 
-    split_options = ["All"] + _safe_unique(df, "Split_Role")
+    split_options = ["All"] + _safe_unique(df, _role_column(df))
     scope_options = ["All"] + _safe_unique(df, "Scope_Flag")
     chalcogen_options = ["All"] + _safe_unique(df, "Chalcogen_Type")
 
@@ -1333,8 +1346,8 @@ def display_database_browser():
     filtered = _apply_search(df, query)
     standardized_query_smiles = None
 
-    if split_value != "All" and "Split_Role" in filtered.columns:
-        filtered = filtered[filtered["Split_Role"].astype(str) == split_value]
+    if split_value != "All" and _role_column(filtered) in filtered.columns:
+        filtered = filtered[filtered[_role_column(filtered)].astype(str) == split_value]
 
     if scope_value != "All" and "Scope_Flag" in filtered.columns:
         filtered = filtered[filtered["Scope_Flag"].astype(str) == scope_value]
@@ -1475,10 +1488,10 @@ def display_database_statistics():
     unique = int(structure_ids.nunique())
     repeated_groups = int((structure_ids.value_counts() > 1).sum())
     repeated_by_collection = {}
-    if "Split_Role" in df.columns and "InChIKey" in df.columns:
-        role = df["Split_Role"].astype(str)
+    if _role_column(df) in df.columns and "InChIKey" in df.columns:
+        role = df[_role_column(df)].astype(str)
         for label, mask in (("development", role.eq("Development/Training")),
-                            ("external", role.eq("External Validation")),
+                            ("external", role.isin(["Comparison Series", "External Validation"])),
                             ("polymer", role.eq("Experimental Benchmark")),
                             ("literature", role.eq("Literature Benchmark"))):
             keys = df.loc[mask, "InChIKey"].dropna().astype(str).replace("", pd.NA).dropna()
