@@ -1,9 +1,11 @@
 # Versions with which benchmarks/grouped_cv_donor_acceptor.py reproduces Table S3 exactly
-# and scripts/revision_jcim/ml_revision.py produced benchmarks/results/revision/ml (Python 3.13.18)
+# and scripts/revision_jcim/ml_revision.py produced benchmarks/results/revision/ml (Python 3.13.18);
+# scripts/revision_jcim (pair statistics, geometry audit, helicene tables, figures) ran with the same versions
 numpy==2.5.3
 pandas==3.0.6
 scikit-learn==1.9.1
 xgboost==3.4.1
 rdkit==2026.03.6
-statsmodels
-scipy
+statsmodels==0.15.0
+scipy==1.18.1
+matplotlib==3.11.2
