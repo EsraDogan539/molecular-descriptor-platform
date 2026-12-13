@@ -50,8 +50,8 @@ CHALMOLDB_ICON_SVG = """
 CHALMOLDB_LOGO_URL = f"{ASSET_BASE_URL}/chalmoldb_logo.svg"
 CHALMOLDB_ICON_URL = f"{ASSET_BASE_URL}/chalmoldb_icon.svg"
 CONCEPT_DOI_URL = "https://doi.org/10.5281/zenodo.23558297"
-VERSION_DOI_URL = "https://doi.org/10.5281/zenodo.24281244"  # Database v1.3
-PREVIOUS_VERSION_DOI = "10.5281/zenodo.23558298"  # Database v1.2
+VERSION_DOI_URL = "https://doi.org/10.5281/zenodo.25159818"  # Database v1.4
+PREVIOUS_VERSION_DOI = "10.5281/zenodo.24281244"  # Database v1.3
 TEAM = [
     {
         "name": "Esra Nur Doğan",
@@ -1132,7 +1132,7 @@ if page == "home":
         <div class="citation-box">
           <strong>How to cite ChalMolDB</strong><br>
           Current release: Database v{DATABASE_VERSION} · Scientific Core v0.11.0<br>
-          Concept DOI (resolves to the latest version): 10.5281/zenodo.23558297 · Database v1.3: 10.5281/zenodo.24281244
+          Concept DOI (resolves to the latest version): 10.5281/zenodo.23558297 · Database v1.4: 10.5281/zenodo.25159818
         </div>
         """,
         unsafe_allow_html=True,
@@ -1399,12 +1399,13 @@ to compute the same descriptors; your data are not added to the database.
     st.write(
         f"The current release is ChalMolDB Database v{DATABASE_VERSION} · Scientific Core v0.11.0. All releases are "
         "archived on Zenodo. Since Database v1.2 the concept DOI 10.5281/zenodo.23558297 always resolves to the "
-        "latest version (earlier releases: concept DOI 10.5281/zenodo.22903549). Database v1.3 has the version DOI "
-        "10.5281/zenodo.24281244, Database v1.2 the version DOI 10.5281/zenodo.23558298, Database v1.1 the version DOI "
+        "latest version (earlier releases: concept DOI 10.5281/zenodo.22903549). Database v1.4 has the version DOI "
+        "10.5281/zenodo.25159818, Database v1.3 the version DOI 10.5281/zenodo.24281244, Database v1.2 the version DOI 10.5281/zenodo.23558298, Database v1.1 the version DOI "
         "10.5281/zenodo.23238884 and Database v1 the version DOI 10.5281/zenodo.22903550. The changes between releases are listed in "
         "docs/DATABASE_CHANGELOG.md of the repository."
     )
     st.markdown(
+        "[Database v1.4 release](https://doi.org/10.5281/zenodo.25159818) · "
         "[Database v1.3 release](https://doi.org/10.5281/zenodo.24281244) · "
         "[Database v1.2 release](https://doi.org/10.5281/zenodo.23558298) · "
         "[Database v1.1 release](https://doi.org/10.5281/zenodo.23238884) · "

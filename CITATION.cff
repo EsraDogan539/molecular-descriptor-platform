@@ -4,8 +4,11 @@ title: "ChalMolDB Database v1.4 · Scientific Core v0.11.0 — Chalcogen Molecul
 type: software
 version: "db-v1.4"
 date-released: "2026-12-13"
-doi: "10.5281/zenodo.23558297"
+doi: "10.5281/zenodo.25159818"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25159818"
+    description: "Version DOI of Database v1.4 (db-v1.4)"
   - type: doi
     value: "10.5281/zenodo.24281244"
     description: "Version DOI of Database v1.3 (db-v1.3)"
