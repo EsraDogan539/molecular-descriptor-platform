@@ -1,17 +1,44 @@
 {
-  "title": "ChalMolDB Database v1.3 · Scientific Core v0.11.0 — Chalcogen Molecular Database",
+  "title": "ChalMolDB Database v1.4 · Scientific Core v0.11.0 — Chalcogen Molecular Database",
   "upload_type": "software",
-  "version": "db-v1.3",
-  "publication_date": "2026-11-16",
-  "description": "<p>ChalMolDB (Chalcogen Molecular Database) is a provenance-aware database and web platform for the electronic properties of chalcogen-based (S, Se, Te) donor–acceptor type semiconducting polymers and related conjugated systems. Database v1.3 contains 5,276 curated records in four collections: 3,088 development (donor–acceptor molecules), 400 external (chalcogen oligomer series), 1,520 polymer (conjugated polymers with experimental optical gaps, with oligomer DFT values for 1,323 of them) and 268 literature records (S/Se/Te helicene series with CCSD(T) reference gaps, Se/Te bicyclic monomers and B3LYP gaps of model compounds of literature polymers). Every value keeps its source and level of theory. Web platform: https://chalmoldb.streamlit.app</p><p>Code: MIT License. Curated data: CC BY 4.0; third-party source data keep their original licences (listed in data/sources/).</p>",
+  "version": "db-v1.4",
+  "publication_date": "2026-12-13",
+  "description": "<p>ChalMolDB (Chalcogen Molecular Database) is a provenance-aware database and web platform for the electronic properties of chalcogen-based (S, Se, Te) donor–acceptor type semiconducting polymers and related conjugated systems. Database v1.4 contains 5,276 curated records in four collections: 3,088 development (donor–acceptor molecules), 400 external (chalcogen oligomer series computed at several levels of theory, a comparison series), 1,520 polymer (conjugated polymers with experimental optical gaps, with oligomer DFT values for 1,323 of them) and 268 literature records (S/Se/Te helicene series with CCSD(T) reference gaps, Se/Te bicyclic monomers and B3LYP gaps of model compounds of literature polymers). Every value keeps its source and level of theory. Web platform: https://chalmoldb.streamlit.app</p><p>Database v1.4 corrects the schema; records and HOMO, LUMO and gap values are unchanged from v1.3. The experimental LUMO of the polymer collection is marked as derived (HOMO + optical gap); planarity is described by rotation-invariant fields (backbone plane RMS, maximum deviation, mean inter-ring torsion); new fields record the measurement-condition status, the oligomer length and termination, the collection role, the polymers held out from model training and the range of calculated gaps among identical structures at the same level of theory. All v1.3 columns are kept for backward compatibility. Changes: docs/DATABASE_CHANGELOG.md.</p><p>Code: MIT License. Curated data: CC BY 4.0; third-party source data keep their original licences (listed in data/sources/).</p>",
   "creators": [
-    {"name": "Doğan, Esra Nur", "affiliation": "Ankara University", "orcid": "0000-0001-5755-7596"},
-    {"name": "Kayı, Hakan", "affiliation": "Ankara University", "orcid": "0000-0001-7300-0325"}
+    {
+      "name": "Doğan, Esra Nur",
+      "affiliation": "Ankara University",
+      "orcid": "0000-0001-5755-7596"
+    },
+    {
+      "name": "Kayı, Hakan",
+      "affiliation": "Ankara University",
+      "orcid": "0000-0001-7300-0325"
+    }
   ],
   "license": "MIT",
-  "keywords": ["chalcogen", "selenium", "tellurium", "semiconducting polymers", "donor–acceptor", "HOMO–LUMO gap", "band gap", "chemical database", "cheminformatics", "RDKit"],
+  "keywords": [
+    "chalcogen",
+    "selenium",
+    "tellurium",
+    "semiconducting polymers",
+    "donor–acceptor",
+    "HOMO–LUMO gap",
+    "band gap",
+    "chemical database",
+    "cheminformatics",
+    "RDKit"
+  ],
   "related_identifiers": [
-    {"identifier": "https://github.com/EsraDogan539/molecular-descriptor-platform", "relation": "isSupplementTo", "scheme": "url"},
-    {"identifier": "https://chalmoldb.streamlit.app", "relation": "isDocumentedBy", "scheme": "url"}
+    {
+      "identifier": "https://github.com/EsraDogan539/molecular-descriptor-platform",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://chalmoldb.streamlit.app",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
   ]
 }
