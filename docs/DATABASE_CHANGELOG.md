@@ -1,6 +1,6 @@
 # ChalMolDB database changelog
 
-## Database v1.4 (2026-12-13, tag `db-v1.4`)
+## Database v1.4 (2026-12-13, tag `db-v1.4`, DOI 10.5281/zenodo.25159818)
 
 Built from the Database v1.3 table (`data/releases/chalcogen_database_v1_3.csv.gz`) by
 `scripts/build_database_v1_4.py`. 5,276 records, as in v1.3. **No property value changes**; the corrections respond

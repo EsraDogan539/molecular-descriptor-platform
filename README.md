@@ -4,6 +4,7 @@
 A curated chalcogen-focused molecular database and Streamlit research interface for standardized molecular identity, electronic-property data, interpretable S/Se/Te descriptors, structure-first exploration, provenance-aware inspection, and reproducible query workflows.
 
 **Current release:** Database v1.4 · Scientific Core v0.11.0 (tag `db-v1.4`): 5,276 records in four collections, 4,443 unique standardized structures; schema corrections of v1.4 in [`docs/DATABASE_CHANGELOG.md`](docs/DATABASE_CHANGELOG.md)  
+**Database v1.4 version DOI:** https://doi.org/10.5281/zenodo.25159818  
 **Database v1.3 version DOI:** https://doi.org/10.5281/zenodo.24281244  
 **Database v1.2 version DOI:** https://doi.org/10.5281/zenodo.23558298  
 **Database v1.1 version DOI:** https://doi.org/10.5281/zenodo.23238884  
@@ -18,7 +19,7 @@ Embedding the platform in another website: [`docs/EMBEDDING.md`](docs/EMBEDDING.
 
 ## Citation
 
-Doğan, E. N.; Kayı, H. (2026). *ChalMolDB Database v1.3 · Scientific Core v0.11.0 — Chalcogen Molecular Database* [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24281244
+Doğan, E. N.; Kayı, H. (2026). *ChalMolDB Database v1.4 · Scientific Core v0.11.0 — Chalcogen Molecular Database* [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25159818
 
 The concept DOI (10.5281/zenodo.23558297) resolves to the latest version; cite the version DOI of the release you used.
 
