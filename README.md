@@ -3,7 +3,7 @@
 
 A curated chalcogen-focused molecular database and Streamlit research interface for standardized molecular identity, electronic-property data, interpretable S/Se/Te descriptors, structure-first exploration, provenance-aware inspection, and reproducible query workflows.
 
-**Current release:** Database v1.3 · Scientific Core v0.11.0 (tag `db-v1.3`): 5,276 records in four collections, 4,443 unique standardized structures  
+**Current release:** Database v1.4 · Scientific Core v0.11.0 (tag `db-v1.4`): 5,276 records in four collections, 4,443 unique standardized structures; schema corrections of v1.4 in [`docs/DATABASE_CHANGELOG.md`](docs/DATABASE_CHANGELOG.md)  
 **Database v1.3 version DOI:** https://doi.org/10.5281/zenodo.24281244  
 **Database v1.2 version DOI:** https://doi.org/10.5281/zenodo.23558298  
 **Database v1.1 version DOI:** https://doi.org/10.5281/zenodo.23238884  
@@ -24,7 +24,7 @@ The concept DOI (10.5281/zenodo.23558297) resolves to the latest version; cite t
 
 ## What ChalMolDB offers
 
-**Curated database (Database v1.3)**
+**Curated database (Database v1.4)**
 - 5,276 records in four collections: 3,088 donor–acceptor molecules with DFT-optimized structures; 400 oligomer
   and polymer records of two chalcogen-substituted donor–acceptor–donor families; 1,520 conjugated polymers
   with experimental optical gaps: 1,323 with experimental HOMO/LUMO for 1,096 and DFT values of their oligomers
@@ -69,7 +69,7 @@ Department of Chemical Engineering, Faculty of Engineering, Ankara University, A
 
 ## Scientific Core terminology
 
-The publication-oriented scientific core uses a fixed S/Se/Te-focused descriptor vocabulary. The current release is Database v1.3 with Scientific Core v0.11.0.
+The publication-oriented scientific core uses a fixed S/Se/Te-focused descriptor vocabulary. The current release is Database v1.4 with Scientific Core v0.11.0.
 
 - **Target Chalcogen Count** = `Sulfur Count + Selenium Count + Tellurium Count`
 - **Target Chalcogen Fraction** = `Target Chalcogen Count / Heavy Atom Count`
